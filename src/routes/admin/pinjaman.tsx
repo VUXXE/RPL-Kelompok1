@@ -261,6 +261,12 @@ function AdminCirculationPage() {
               ref={memberInputRef}
               value={memberScan}
               onChange={(e) => setMemberScan(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !bookScan.trim()) {
+                  e.preventDefault()
+                  bookInputRef.current?.focus()
+                }
+              }}
               placeholder="Pindai QR / ID Anggota (mis. MEM-0019)"
               className="pl-10 font-mono"
             />
@@ -418,10 +424,18 @@ function AdminCirculationPage() {
                           <div className="mt-0.5">
                             <Badge
                               variant={
-                                t.fineStatus === 'PAID' ? 'success' : 'danger'
+                                t.fineStatus === 'PAID'
+                                  ? 'success'
+                                  : t.fineStatus === 'UNPAID'
+                                    ? 'danger'
+                                    : 'warning'
                               }
                             >
-                              {t.fineStatus === 'PAID' ? 'Lunas' : 'Belum Lunas'}
+                              {t.fineStatus === 'PAID'
+                                ? 'Lunas'
+                                : t.fineStatus === 'UNPAID'
+                                  ? 'Belum Lunas'
+                                  : 'Estimasi (Aktif)'}
                             </Badge>
                           </div>
                         </div>
@@ -452,6 +466,7 @@ function AdminCirculationPage() {
                           <Button
                             size="sm"
                             variant="secondary"
+                            disabled={busy}
                             onClick={() => {
                               setPayImmediately(true)
                               setReturnTarget(t)
@@ -463,6 +478,7 @@ function AdminCirculationPage() {
                         {t.fineId && t.fineStatus === 'UNPAID' && (
                           <Button
                             size="sm"
+                            disabled={busy}
                             onClick={() => {
                               if (t.fineId) {
                                 void handleVerifyFine(t.fineId)

@@ -129,6 +129,7 @@ function AdminBooksPage() {
       setColIsbn('')
       setColSynopsis('')
       setColBarcode('')
+      setColIsRef(false)
       setFeedback({
         type: 'success',
         text: `Koleksi baru berhasil dikatalogkan dengan eksemplar ${colBarcode}.`,
@@ -233,7 +234,13 @@ function AdminBooksPage() {
             <span>Sesi Stock Opname</span>
           </Link>
 
-          <Button size="sm" onClick={() => setCreateColOpen(true)}>
+          <Button
+            size="sm"
+            onClick={() => {
+              setColError(null)
+              setCreateColOpen(true)
+            }}
+          >
             <Plus className="h-4 w-4" />
             <span>Tambah Koleksi</span>
           </Button>
@@ -395,9 +402,10 @@ function AdminBooksPage() {
                       <Button
                         size="sm"
                         variant="secondary"
-                        onClick={() =>
+                        onClick={() => {
+                          setCopyError(null)
                           setAddCopyFor({ id: col.id, title: col.title })
-                        }
+                        }}
                       >
                         <Barcode className="h-3.5 w-3.5" />
                         <span>+ Eksemplar</span>

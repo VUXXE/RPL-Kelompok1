@@ -22,6 +22,7 @@ import { Input } from '#/components/ui/input'
 import { Modal } from '#/components/ui/modal'
 import { SegmentedTabs } from '#/components/ui/segmented-tabs'
 import { EmptyState } from '#/components/ui/state-feedback'
+import { escapeCsvCell, triggerCsvDownload } from '#/lib/csv'
 import { cn } from '#/lib/utils'
 import {
   createAdminMemberFn,
@@ -56,9 +57,10 @@ function AdminMembersPage() {
   const [formEmail, setFormEmail] = React.useState('')
   const [formPhone, setFormPhone] = React.useState('')
   const [formInstitution, setFormInstitution] = React.useState('')
-  const [formPassword, setFormPassword] = React.useState('Freedom123!')
+  const [formPassword, setFormPassword] = React.useState('')
   const [formError, setFormError] = React.useState<string | null>(null)
   const [saving, setSaving] = React.useState(false)
+  const [bulkBusy, setBulkBusy] = React.useState(false)
   const [feedback, setFeedback] = React.useState<{
     type: 'success' | 'error'
     text: string
@@ -77,6 +79,11 @@ function AdminMembersPage() {
       )
     })
   }, [members, filterTab, searchText])
+
+  const visibleSelectedIds = React.useMemo(() => {
+    const visibleSet = new Set(filtered.map((m) => m.id))
+    return selectedIds.filter((id) => visibleSet.has(id))
+  }, [filtered, selectedIds])
 
   const activeMember =
     members.find((m) => m.id === activeMemberId) ?? filtered.at(0) ?? null
@@ -105,27 +112,31 @@ function AdminMembersPage() {
     ids: string[],
     status: 'ACTIVE' | 'SUSPENDED',
   ) {
-    if (ids.length === 0) return
+    if (ids.length === 0 || bulkBusy) return
+    setBulkBusy(true)
     setFeedback(null)
-    const res = await setMemberStatusFn({ data: { memberIds: ids, status } })
-    if (!res.ok) {
-      setFeedback({ type: 'error', text: res.error })
-      return
+    try {
+      const res = await setMemberStatusFn({ data: { memberIds: ids, status } })
+      if (!res.ok) {
+        setFeedback({ type: 'error', text: res.error })
+        return
+      }
+      setFeedback({
+        type: 'success',
+        text: `${res.updatedCount} anggota berhasil diubah statusnya menjadi ${status === 'ACTIVE' ? 'Aktif' : 'Ditangguhkan'}.`,
+      })
+      setSelectedIds([])
+      await router.invalidate()
+    } finally {
+      setBulkBusy(false)
     }
-    setFeedback({
-      type: 'success',
-      text: `${res.updatedCount} anggota berhasil diubah statusnya menjadi ${status === 'ACTIVE' ? 'Aktif' : 'Ditangguhkan'}.`,
-    })
-    setSelectedIds([])
-    await router.invalidate()
   }
 
   function exportMembersCsv(targetIds: string[]) {
     const rows =
       targetIds.length > 0
-        ? members.filter((m) => targetIds.includes(m.id))
+        ? filtered.filter((m) => targetIds.includes(m.id))
         : filtered
-    const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`
     const header = [
       'NIK/NPM',
       'Nama Lengkap',
@@ -137,7 +148,7 @@ function AdminMembersPage() {
       'Denda Belum Lunas (IDR)',
     ]
     const csv = [
-      header.map(esc).join(','),
+      header.map(escapeCsvCell).join(','),
       ...rows.map((r) =>
         [
           r.nikNpm,
@@ -149,18 +160,12 @@ function AdminMembersPage() {
           r.activeLoansCount,
           r.unpaidFineTotal,
         ]
-          .map(esc)
+          .map(escapeCsvCell)
           .join(','),
       ),
     ].join('\n')
 
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'direktori-anggota-freedom.csv'
-    link.click()
-    URL.revokeObjectURL(url)
+    triggerCsvDownload('direktori-anggota-freedom.csv', csv)
   }
 
   async function handleCreateMember(e: React.FormEvent) {
@@ -188,6 +193,7 @@ function AdminMembersPage() {
       setFormEmail('')
       setFormPhone('')
       setFormInstitution('')
+      setFormPassword('')
       setFeedback({
         type: 'success',
         text: `Anggota ${formName} (${formNikNpm}) berhasil didaftarkan.`,
@@ -228,7 +234,13 @@ function AdminMembersPage() {
             ]}
           />
 
-          <Button size="sm" onClick={() => setCreateOpen(true)}>
+          <Button
+            size="sm"
+            onClick={() => {
+              setFormError(null)
+              setCreateOpen(true)
+            }}
+          >
             <UserPlus className="h-4 w-4" />
             <span>Tambah Anggota</span>
           </Button>
@@ -300,7 +312,7 @@ function AdminMembersPage() {
             <Button
               size="sm"
               variant="secondary"
-              onClick={() => exportMembersCsv(selectedIds)}
+              onClick={() => exportMembersCsv(visibleSelectedIds)}
             >
               <Download className="h-3.5 w-3.5" />
               <span>Ekspor CSV</span>
@@ -401,17 +413,18 @@ function AdminMembersPage() {
           )}
 
           {/* Bulk Selection Toolbar */}
-          {selectedIds.length > 0 && (
+          {visibleSelectedIds.length > 0 && (
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#101018] px-4 py-2.5 text-xs text-white">
               <span className="font-semibold">
-                {selectedIds.length} anggota dipilih
+                {visibleSelectedIds.length} anggota dipilih
               </span>
               <div className="flex flex-wrap items-center gap-2">
                 <Button
                   size="sm"
                   variant="secondary"
+                  disabled={bulkBusy}
                   onClick={() => {
-                    void handleBulkStatus(selectedIds, 'ACTIVE')
+                    void handleBulkStatus(visibleSelectedIds, 'ACTIVE')
                   }}
                 >
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" />
@@ -420,8 +433,9 @@ function AdminMembersPage() {
                 <Button
                   size="sm"
                   variant="secondary"
+                  disabled={bulkBusy}
                   onClick={() => {
-                    void handleBulkStatus(selectedIds, 'SUSPENDED')
+                    void handleBulkStatus(visibleSelectedIds, 'SUSPENDED')
                   }}
                 >
                   <ShieldAlert className="h-3.5 w-3.5 text-[#D63B2F]" />
@@ -430,7 +444,8 @@ function AdminMembersPage() {
                 <Button
                   size="sm"
                   variant="secondary"
-                  onClick={() => exportMembersCsv(selectedIds)}
+                  disabled={bulkBusy}
+                  onClick={() => exportMembersCsv(visibleSelectedIds)}
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Ekspor CSV</span>
@@ -649,8 +664,10 @@ function AdminMembersPage() {
             <Input
               id="add-member-password"
               type="password"
+              minLength={8}
               value={formPassword}
               onChange={(e) => setFormPassword(e.target.value)}
+              placeholder="Minimal 8 karakter"
               required
             />
           </div>

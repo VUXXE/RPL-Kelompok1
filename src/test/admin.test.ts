@@ -3,16 +3,20 @@ import type Database from 'better-sqlite3'
 import { eq } from 'drizzle-orm'
 import {
   bookCopies,
+  bookRequests,
   borrowRecords,
   fineRecords,
   reviews,
-  stockOpnameSessions,
+  roomBookings,
   users,
+  visitorLogs,
 } from '#/db/index'
 import type { AppDatabase } from '#/db/index'
+import { escapeCsvCell } from '#/lib/csv'
 import {
   AdminActionError,
   addBookCopyByAdmin,
+  assertLibrarianSessionUser,
   buildCsvExport,
   closeOpnameSessionByAdmin,
   createBookingByAdmin,
@@ -52,13 +56,66 @@ describe('Admin & Librarian Desk Business Rules (FR-15..FR-38, BR-1..BR-6)', () 
     sqlite.close()
   })
 
-  it('computes admin dashboard KPIs and 7-day visit series', async () => {
-    const dash = await getAdminDashboard(db, 7, nowMs)
-    expect(dash.today).toBe('2026-12-08')
-    expect(dash.kpis.totalCollections).toBeGreaterThanOrEqual(8)
-    expect(dash.kpis.totalMembers).toBeGreaterThanOrEqual(3)
-    expect(dash.dailyChart).toHaveLength(7)
-    expect(dash.kpis.activeRoomsCount).toBe(2)
+  it('enforces LIBRARIAN RBAC guard (FR-5)', () => {
+    expect(() => assertLibrarianSessionUser(null)).toThrowError(AdminActionError)
+    expect(() =>
+      assertLibrarianSessionUser({
+        id: 'usr-mem-0019',
+        nikNpm: 'MEM-0019',
+        fullName: 'Ernst Wijaya',
+        email: 'ernst@freedom.or.id',
+        phoneNumber: '0812',
+        institution: 'UI',
+        role: 'MEMBER',
+        status: 'ACTIVE',
+        employeeCode: null,
+        maxLoanQuota: 3,
+        avatarUrl: null,
+      }),
+    ).toThrowError(/Akses ditolak/i)
+
+    const okUser = assertLibrarianSessionUser({
+      id: 'usr-admin-001',
+      nikNpm: 'LIB-001',
+      fullName: 'Pustakawan',
+      email: 'admin@freedom.or.id',
+      phoneNumber: '0811',
+      institution: 'Freedom',
+      role: 'LIBRARIAN',
+      status: 'ACTIVE',
+      employeeCode: 'LIB-001',
+      maxLoanQuota: 3,
+      avatarUrl: null,
+    })
+    expect(okUser.role).toBe('LIBRARIAN')
+  })
+
+  it('computes admin dashboard KPIs, 7-day visit series, and strict Jakarta day boundaries for rangeDays=1', async () => {
+    // Seed a visit from yesterday afternoon (2026-12-07 15:00 WIB -> within 24h of 2026-12-08 12:00 WIB)
+    const yesterdayAfternoonMs = Date.UTC(2026, 11, 7, 8, 0, 0)
+    await db.insert(visitorLogs).values({
+      id: 'vis-yesterday',
+      userId: null,
+      guestName: 'Kemarin Siang',
+      guestInstitution: 'Umum',
+      purpose: 'Membaca',
+      isRegisteredMember: false,
+      visitTimestamp: new Date(yesterdayAfternoonMs),
+    })
+
+    const todayOnly = await getAdminDashboard(db, 1, nowMs)
+    const sevenDays = await getAdminDashboard(db, 7, nowMs)
+    const todayBar = sevenDays.dailyChart.at(-1)
+    expect(todayOnly.kpis.visitsInRange).toBe(todayBar?.count)
+    expect(sevenDays.kpis.visitsInRange).toBeGreaterThanOrEqual(
+      todayOnly.kpis.visitsInRange + 1,
+    )
+
+    expect(sevenDays.today).toBe('2026-12-08')
+    expect(sevenDays.kpis.totalCollections).toBeGreaterThanOrEqual(8)
+    expect(sevenDays.kpis.totalMembers).toBeGreaterThanOrEqual(3)
+    expect(sevenDays.dailyChart).toHaveLength(7)
+    expect(sevenDays.kpis.activeRoomsCount).toBe(2)
   })
 
   it('registers member, toggles suspension, and blocks suspended member from borrowing (BR-5)', async () => {
@@ -125,7 +182,18 @@ describe('Admin & Librarian Desk Business Rules (FR-15..FR-38, BR-1..BR-6)', () 
         .from(bookCopies)
         .where(eq(bookCopies.id, secondCopyId))
       expect(rows.at(0)?.status).toBe('MAINTENANCE')
+      await expect(
+        updateCopyStatusByAdmin(db, 'usr-admin-001', 'cpy-002-1', 'AVAILABLE'),
+      ).rejects.toThrowError(/dipinjam/i)
     }
+
+    await expect(
+      addBookCopyByAdmin(db, 'usr-admin-001', {
+        collectionId: 'col-does-not-exist',
+        barcode: 'FI-999-999-A',
+        rackLocation: 'Rak Z',
+      }),
+    ).rejects.toThrowError(/tidak ditemukan/i)
   })
 
   it('enforces BR-1 quota, reference-only rule, BR-3 overdue fine Rp 1.000/day, and BR-4 fine clearance', async () => {
@@ -221,6 +289,10 @@ describe('Admin & Librarian Desk Business Rules (FR-15..FR-38, BR-1..BR-6)', () 
   })
 
   it('curates book requests (FR-24) and moderates reviews (FR-28)', async () => {
+    await expect(
+      curateRequestByAdmin(db, 'usr-admin-001', 'req-001', 'REJECTED', '   '),
+    ).rejects.toThrowError(/Catatan penolakan/i)
+
     await curateRequestByAdmin(
       db,
       'usr-admin-001',
@@ -228,6 +300,14 @@ describe('Admin & Librarian Desk Business Rules (FR-15..FR-38, BR-1..BR-6)', () 
       'COMPLETED',
       'Sudah masuk katalog utama.',
     )
+
+    const reqRows = await db
+      .select()
+      .from(bookRequests)
+      .where(eq(bookRequests.id, 'req-001'))
+    expect(reqRows.at(0)?.status).toBe('COMPLETED')
+    expect(reqRows.at(0)?.adminNote).toBe('Sudah masuk katalog utama.')
+    expect(reqRows.at(0)?.reviewedBy).toBe('usr-admin-001')
 
     await moderateReviewByAdmin(db, 'usr-admin-001', 'rev-001', 'MODERATED')
     const revRows = await db
@@ -260,7 +340,7 @@ describe('Admin & Librarian Desk Business Rules (FR-15..FR-38, BR-1..BR-6)', () 
     )
     expect(guestVisit.matchedMember).toBeNull()
 
-    // > 8 participants rejected (BR-6)
+    // > 8 participants and out-of-hours rejected (BR-6)
     await expect(
       createBookingByAdmin(db, 'usr-admin-001', {
         memberIdentifier: 'MEM-0019',
@@ -273,6 +353,18 @@ describe('Admin & Librarian Desk Business Rules (FR-15..FR-38, BR-1..BR-6)', () 
       }),
     ).rejects.toThrowError(/BR-6/i)
 
+    await expect(
+      createBookingByAdmin(db, 'usr-admin-001', {
+        memberIdentifier: 'MEM-0019',
+        roomId: 'room-b',
+        bookingDate: '2026-12-20',
+        startTime: '19:00',
+        endTime: '20:00',
+        participantsCount: 4,
+        purpose: 'Lembur Malam',
+      }),
+    ).rejects.toThrowError(/08:00 - 18:00/i)
+
     const bk = await createBookingByAdmin(db, 'usr-admin-001', {
       memberIdentifier: 'MEM-0019',
       roomId: 'room-b',
@@ -282,15 +374,38 @@ describe('Admin & Librarian Desk Business Rules (FR-15..FR-38, BR-1..BR-6)', () 
       participantsCount: 6,
       purpose: 'Kelompok Studi Konstitusi',
     })
+
+    // Overlapping booking on same room & slot rejected with 409 (BR-6)
+    await expect(
+      createBookingByAdmin(db, 'usr-admin-001', {
+        memberIdentifier: 'MEMBER-1001',
+        roomId: 'room-b',
+        bookingDate: '2026-12-20',
+        startTime: '11:00',
+        endTime: '13:00',
+        participantsCount: 3,
+        purpose: 'Diskusi Paralel',
+      }),
+    ).rejects.toThrowError(/Bentrok jadwal/i)
+
     await updateBookingStatusByAdmin(
       db,
       'usr-admin-001',
       bk.id,
       'COMPLETED',
     )
+    const bkRows = await db
+      .select()
+      .from(roomBookings)
+      .where(eq(roomBookings.id, bk.id))
+    expect(bkRows.at(0)?.status).toBe('COMPLETED')
+
+    await expect(
+      updateBookingStatusByAdmin(db, 'usr-admin-001', bk.id, 'SCHEDULED'),
+    ).rejects.toThrowError(/COMPLETED/i)
   })
 
-  it('runs stock opname session lifecycle (FR-31..FR-32) and builds operational reports + CSV', async () => {
+  it('runs stock opname lifecycle (FR-31..FR-32), restores LOST->AVAILABLE, handles same-day ordering, and sanitizes CSV formulas', async () => {
     const sess = await startOpnameSessionByAdmin(
       db,
       'usr-admin-001',
@@ -298,6 +413,24 @@ describe('Admin & Librarian Desk Business Rules (FR-15..FR-38, BR-1..BR-6)', () 
       'Audit menyeluruh rak A-C',
       nowMs,
     )
+
+    // Duplicate OPEN session rejected
+    await expect(
+      startOpnameSessionByAdmin(db, 'usr-admin-001', 'Sesi Ganda', undefined, nowMs),
+    ).rejects.toThrowError(/OPEN/i)
+
+    // Borrowed copy rejected during scan
+    await expect(
+      scanOpnameCopyByAdmin(
+        db,
+        'usr-admin-001',
+        sess.id,
+        'FI-320-002-A',
+        'MATCHED',
+        nowMs,
+      ),
+    ).rejects.toThrowError(/dipinjam/i)
+
     await scanOpnameCopyByAdmin(
       db,
       'usr-admin-001',
@@ -306,6 +439,7 @@ describe('Admin & Librarian Desk Business Rules (FR-15..FR-38, BR-1..BR-6)', () 
       'MATCHED',
       nowMs,
     )
+    // Mark MISSING then re-scan MATCHED to verify copy restores to AVAILABLE
     await scanOpnameCopyByAdmin(
       db,
       'usr-admin-001',
@@ -314,10 +448,25 @@ describe('Admin & Librarian Desk Business Rules (FR-15..FR-38, BR-1..BR-6)', () 
       'MISSING',
       nowMs,
     )
+    const lostRows = await db
+      .select()
+      .from(bookCopies)
+      .where(eq(bookCopies.barcode, 'FI-320-003-B'))
+    expect(lostRows.at(0)?.status).toBe('LOST')
 
-    const overview = await getStockOpnameOverview(db)
-    expect(overview.matchedCount).toBe(1)
-    expect(overview.missingCount).toBe(1)
+    await scanOpnameCopyByAdmin(
+      db,
+      'usr-admin-001',
+      sess.id,
+      'FI-320-003-B',
+      'MATCHED',
+      nowMs,
+    )
+    const restoredRows = await db
+      .select()
+      .from(bookCopies)
+      .where(eq(bookCopies.barcode, 'FI-320-003-B'))
+    expect(restoredRows.at(0)?.status).toBe('AVAILABLE')
 
     const closed = await closeOpnameSessionByAdmin(
       db,
@@ -328,15 +477,51 @@ describe('Admin & Librarian Desk Business Rules (FR-15..FR-38, BR-1..BR-6)', () 
     expect(closed.closed).toBe(true)
     expect(closed.markedMissingCount).toBeGreaterThanOrEqual(1)
 
-    const sessRows = await db
+    // Double close rejected with 409
+    await expect(
+      closeOpnameSessionByAdmin(db, 'usr-admin-001', sess.id, nowMs),
+    ).rejects.toThrowError(/sudah ditutup/i)
+
+    // Start and close a second session on the SAME calendar day -> newest session must win
+    const sess2 = await startOpnameSessionByAdmin(
+      db,
+      'usr-admin-001',
+      'Audit Sore 2026',
+      undefined,
+      nowMs,
+    )
+    await closeOpnameSessionByAdmin(db, 'usr-admin-001', sess2.id, nowMs)
+    const overview2 = await getStockOpnameOverview(db, nowMs)
+    expect(overview2.activeSession?.id).toBe(sess2.id)
+
+    // MAINTENANCE copy (cpy-006-1 / FI-330-006-A) was NOT turned into LOST
+    const maintRows = await db
       .select()
-      .from(stockOpnameSessions)
-      .where(eq(stockOpnameSessions.id, sess.id))
-    expect(sessRows.at(0)?.status).toBe('CLOSED')
+      .from(bookCopies)
+      .where(eq(bookCopies.id, 'cpy-006-1'))
+    expect(maintRows.at(0)?.status).toBe('MAINTENANCE')
 
     const reports = await getAdminReports(db)
     expect(reports.summary.totalBorrows).toBeGreaterThanOrEqual(2)
     expect(reports.popularDdc.length).toBeGreaterThan(0)
+
+    // Formula-injection safety check
+    expect(escapeCsvCell('=HYPERLINK("https://evil.example","x")')).toBe(
+      `"'=HYPERLINK(""https://evil.example"",""x"")"`,
+    )
+    await recordAdminDeskCheckin(
+      db,
+      {
+        codeOrName: '=CMD()',
+        institution: '@evil',
+        purpose: '+SUM(1,2)',
+      },
+      nowMs,
+    )
+    const visitCsv = await buildCsvExport(db, 'kunjungan')
+    expect(visitCsv.csv).toContain(`"'=CMD()"`)
+    expect(visitCsv.csv).toContain(`"'@evil"`)
+    expect(visitCsv.csv).toContain(`"'+SUM(1,2)"`)
 
     const csv = await buildCsvExport(db, 'sirkulasi')
     expect(csv.filename).toContain('laporan-sirkulasi')

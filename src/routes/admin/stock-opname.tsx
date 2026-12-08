@@ -35,7 +35,7 @@ function AdminStockOpnamePage() {
   const router = useRouter()
 
   const [sessionName, setSessionName] = React.useState(
-    `Stock Opname ${new Date().toISOString().slice(0, 10)}`,
+    `Stock Opname ${opname.today}`,
   )
   const [barcode, setBarcode] = React.useState('')
   const [busy, setBusy] = React.useState(false)
@@ -49,8 +49,8 @@ function AdminStockOpnamePage() {
 
   const verifiedCount = opname.matchedCount + opname.missingCount
   const progressPct =
-    opname.totalCopies > 0
-      ? Math.round((verifiedCount / opname.totalCopies) * 100)
+    opname.auditableCopies > 0
+      ? Math.round((verifiedCount / opname.auditableCopies) * 100)
       : 0
 
   async function handleStartSession(e: React.FormEvent) {
@@ -219,7 +219,7 @@ function AdminStockOpnamePage() {
                 </h2>
               </div>
               <p className="mt-1 text-xs text-[#6B7280]">
-                {verifiedCount} dari {opname.totalCopies} eksemplar sudah diaudit ({progressPct}%)
+                {verifiedCount} dari {opname.auditableCopies} eksemplar rak sudah diaudit ({progressPct}%)
               </p>
             </div>
             <div className="flex items-center gap-3 text-xs">
@@ -286,6 +286,7 @@ function AdminStockOpnamePage() {
                   <th className="py-2.5 pr-3 font-semibold">Barcode</th>
                   <th className="py-2.5 pr-3 font-semibold">Judul Koleksi</th>
                   <th className="py-2.5 pr-3 font-semibold">Lokasi Rak</th>
+                  <th className="py-2.5 pr-3 font-semibold">Status Katalog</th>
                   <th className="py-2.5 pr-3 font-semibold">Status Audit</th>
                   {activeOpenSession && (
                     <th className="py-2.5 text-right font-semibold">Tindakan</th>
@@ -305,38 +306,61 @@ function AdminStockOpnamePage() {
                       {item.rackLocation}
                     </td>
                     <td className="py-3 pr-3">
+                      <Badge
+                        variant={
+                          item.copyStatus === 'AVAILABLE'
+                            ? 'success'
+                            : item.copyStatus === 'BORROWED'
+                              ? 'info'
+                              : item.copyStatus === 'LOST'
+                                ? 'danger'
+                                : 'warning'
+                        }
+                      >
+                        {item.copyStatus}
+                      </Badge>
+                    </td>
+                    <td className="py-3 pr-3">
                       {item.verificationStatus === 'MATCHED' ? (
                         <Badge variant="success">Cocok</Badge>
                       ) : item.verificationStatus === 'MISSING' ? (
                         <Badge variant="danger">Hilang</Badge>
+                      ) : item.copyStatus === 'BORROWED' ? (
+                        <Badge variant="neutral">Sedang Dipinjam</Badge>
                       ) : (
                         <Badge variant="neutral">Belum Dicek</Badge>
                       )}
                     </td>
                     {activeOpenSession && (
                       <td className="py-3 text-right">
-                        <div className="inline-flex gap-1.5">
-                          <Button
-                            size="sm"
-                            variant="secondary"
-                            disabled={busy}
-                            onClick={() => {
-                              void handleScan(item.barcode, 'MATCHED')
-                            }}
-                          >
-                            Cocok
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="danger"
-                            disabled={busy}
-                            onClick={() => {
-                              void handleScan(item.barcode, 'MISSING')
-                            }}
-                          >
-                            Tandai Hilang
-                          </Button>
-                        </div>
+                        {item.copyStatus === 'BORROWED' ? (
+                          <span className="text-[11px] text-[#6B7280]">
+                            Lewati (Dipinjam)
+                          </span>
+                        ) : (
+                          <div className="inline-flex gap-1.5">
+                            <Button
+                              size="sm"
+                              variant="secondary"
+                              disabled={busy}
+                              onClick={() => {
+                                void handleScan(item.barcode, 'MATCHED')
+                              }}
+                            >
+                              Cocok
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="danger"
+                              disabled={busy}
+                              onClick={() => {
+                                void handleScan(item.barcode, 'MISSING')
+                              }}
+                            >
+                              Tandai Hilang
+                            </Button>
+                          </div>
+                        )}
                       </td>
                     )}
                   </tr>

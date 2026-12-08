@@ -56,7 +56,7 @@ function AdminDashboardPage() {
   const [rooms, setRooms] = React.useState<
     Array<{ id: string; roomName: string; maxCapacity: number }>
   >([])
-  const [memberIdentifier, setMemberIdentifier] = React.useState('MEM-0019')
+  const [memberIdentifier, setMemberIdentifier] = React.useState('')
   const [roomId, setRoomId] = React.useState('')
   const [startTime, setStartTime] = React.useState('14:00')
   const [endTime, setEndTime] = React.useState('16:00')
@@ -66,8 +66,10 @@ function AdminDashboardPage() {
   const [savingBooking, setSavingBooking] = React.useState(false)
 
   React.useEffect(() => {
-    setData(overview)
-  }, [overview])
+    if (range === '7') {
+      setData(overview)
+    }
+  }, [overview, range])
 
   async function handleRangeChange(next: '1' | '7' | '30') {
     setRange(next)
@@ -120,6 +122,7 @@ function AdminDashboardPage() {
         return
       }
       setBookingOpen(false)
+      setMemberIdentifier('')
       setPurpose('')
       const fresh = await getAdminDashboardFn({
         data: { rangeDays: Number(range) as 1 | 7 | 30 },
@@ -132,10 +135,9 @@ function AdminDashboardPage() {
   }
 
   const maxChartCount = Math.max(1, ...data.dailyChart.map((d) => d.count))
-  const actionCount =
-    data.kpis.overdueLoansCount +
-    data.kpis.unpaidFinesCount +
-    data.kpis.maintenanceCopies
+  const circulationAlertCount =
+    data.kpis.overdueLoansCount + data.kpis.unpaidFinesCount
+  const actionCount = circulationAlertCount + data.kpis.maintenanceCopies
 
   return (
     <div className="space-y-5">
@@ -265,7 +267,9 @@ function AdminDashboardPage() {
           <div className="flex flex-wrap items-center gap-2">
             {actionCount > 0 ? (
               <Link
-                to="/admin/pinjaman"
+                to={
+                  circulationAlertCount > 0 ? '/admin/pinjaman' : '/admin/buku'
+                }
                 className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-bold text-[#87000E] transition hover:bg-red-100"
               >
                 <AlertTriangle className="h-3.5 w-3.5" />
@@ -627,7 +631,10 @@ function AdminDashboardPage() {
             >
               Batal
             </Button>
-            <Button type="submit" disabled={savingBooking}>
+            <Button
+              type="submit"
+              disabled={savingBooking || rooms.length === 0}
+            >
               {savingBooking ? 'Menyimpan...' : 'Simpan Booking'}
             </Button>
           </div>

@@ -64,6 +64,7 @@ function AdminVisitorsPage() {
         return (
           inst.includes('riset') ||
           inst.includes('institute') ||
+          inst.includes('peneliti') ||
           purp.includes('riset') ||
           purp.includes('penelitian')
         )

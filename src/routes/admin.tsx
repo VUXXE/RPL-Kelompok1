@@ -36,7 +36,9 @@ export const Route = createFileRoute('/admin')({
 function AdminLayout() {
   const { user, overview } = Route.useLoaderData()
   const alertCount =
-    overview.kpis.overdueLoansCount + overview.kpis.unpaidFinesCount
+    overview.kpis.overdueLoansCount +
+    overview.kpis.unpaidFinesCount +
+    overview.kpis.maintenanceCopies
 
   const statusText =
     alertCount > 0

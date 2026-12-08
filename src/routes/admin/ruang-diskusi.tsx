@@ -48,9 +48,13 @@ function AdminRoomsPage() {
   const navigate = useNavigate({ from: '/admin/ruang-diskusi' })
   const router = useRouter()
 
+  const activeRooms = React.useMemo(
+    () => roomData.rooms.filter((r) => r.isActive),
+    [roomData.rooms],
+  )
   const [bookingOpen, setBookingOpen] = React.useState(false)
-  const [memberIdentifier, setMemberIdentifier] = React.useState('MEM-0019')
-  const [roomId, setRoomId] = React.useState(roomData.rooms[0]?.id ?? '')
+  const [memberIdentifier, setMemberIdentifier] = React.useState('')
+  const [roomId, setRoomId] = React.useState(activeRooms.at(0)?.id ?? '')
   const [bookingDate, setBookingDate] = React.useState(roomData.date)
   const [startTime, setStartTime] = React.useState('14:00')
   const [endTime, setEndTime] = React.useState('16:00')
@@ -145,7 +149,13 @@ function AdminRoomsPage() {
             className="h-9 rounded-lg border border-[#D1D5DB] bg-white px-3 text-xs font-semibold text-[#111827]"
           />
 
-          <Button size="sm" onClick={() => setBookingOpen(true)}>
+          <Button
+            size="sm"
+            onClick={() => {
+              setError(null)
+              setBookingOpen(true)
+            }}
+          >
             <Plus className="h-4 w-4" />
             <span>Buat Booking</span>
           </Button>
@@ -195,7 +205,7 @@ function AdminRoomsPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#F3F4F6]">
-              {roomData.rooms.map((room) => (
+              {activeRooms.map((room) => (
                 <tr key={room.id}>
                   <td className="py-3 pr-3 align-top">
                     <p className="font-bold text-[#111827]">{room.roomName}</p>
@@ -402,6 +412,7 @@ function AdminRoomsPage() {
               id="admin-book-member"
               value={memberIdentifier}
               onChange={(e) => setMemberIdentifier(e.target.value)}
+              placeholder="Contoh: MEM-0019 atau email anggota"
               required
             />
           </div>
@@ -420,7 +431,7 @@ function AdminRoomsPage() {
                 onChange={(e) => setRoomId(e.target.value)}
                 className="h-10 w-full rounded-lg border border-[#D1D5DB] bg-white px-3 text-xs font-semibold text-[#111827]"
               >
-                {roomData.rooms.map((r) => (
+                {activeRooms.map((r) => (
                   <option key={r.id} value={r.id}>
                     {r.roomName}
                   </option>

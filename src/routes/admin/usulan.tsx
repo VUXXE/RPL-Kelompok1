@@ -52,6 +52,7 @@ function AdminCurationPage() {
     status: 'SUBMITTED' | 'REVIEWED' | 'APPROVED' | 'REJECTED' | 'COMPLETED'
     note: string
   } | null>(null)
+  const [curateError, setCurateError] = React.useState<string | null>(null)
   const [busy, setBusy] = React.useState(false)
   const [feedback, setFeedback] = React.useState<{
     type: 'success' | 'error'
@@ -62,6 +63,7 @@ function AdminCurationPage() {
     e.preventDefault()
     if (!curateTarget) return
     setBusy(true)
+    setCurateError(null)
     setFeedback(null)
     try {
       const res = await curateRequestFn({
@@ -72,7 +74,7 @@ function AdminCurationPage() {
         },
       })
       if (!res.ok) {
-        setFeedback({ type: 'error', text: res.error })
+        setCurateError(res.error)
         return
       }
       setFeedback({
@@ -273,27 +275,29 @@ function AdminCurationPage() {
                           <Button
                             size="sm"
                             variant="secondary"
-                            onClick={() =>
+                            onClick={() => {
+                              setCurateError(null)
                               setCurateTarget({
                                 id: req.id,
                                 title: req.title,
                                 status: 'REVIEWED',
                                 note: req.adminNote ?? 'Sedang dalam kajian pengadaan.',
                               })
-                            }
+                            }}
                           >
                             Tinjau
                           </Button>
                           <Button
                             size="sm"
-                            onClick={() =>
+                            onClick={() => {
+                              setCurateError(null)
                               setCurateTarget({
                                 id: req.id,
                                 title: req.title,
                                 status: 'APPROVED',
                                 note: req.adminNote ?? 'Disetujui untuk pengadaan kuartal ini.',
                               })
-                            }
+                            }}
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             <span>Setujui</span>
@@ -301,14 +305,15 @@ function AdminCurationPage() {
                           <Button
                             size="sm"
                             variant="danger"
-                            onClick={() =>
+                            onClick={() => {
+                              setCurateError(null)
                               setCurateTarget({
                                 id: req.id,
                                 title: req.title,
                                 status: 'REJECTED',
                                 note: req.adminNote ?? '',
                               })
-                            }
+                            }}
                           >
                             <ThumbsDown className="h-3.5 w-3.5" />
                             <span>Tolak</span>
@@ -424,6 +429,11 @@ function AdminCurationPage() {
       >
         {curateTarget && (
           <form onSubmit={submitCuration} className="space-y-3">
+            {curateError && (
+              <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+                {curateError}
+              </div>
+            )}
             <div>
               <label
                 htmlFor="curate-status"

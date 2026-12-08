@@ -8,10 +8,12 @@ import {
   Printer,
   Users,
   Wallet,
+  X,
 } from 'lucide-react'
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
 import { SegmentedTabs } from '#/components/ui/segmented-tabs'
+import { triggerCsvDownload } from '#/lib/csv'
 import { exportReportCsvFn, getAdminReportsFn } from '#/server/admin-fns'
 
 export const Route = createFileRoute('/admin/laporan')({
@@ -26,20 +28,22 @@ function AdminReportsPage() {
   const { reports } = Route.useLoaderData()
   const [viewMode, setViewMode] = React.useState<'summary' | 'table'>('summary')
   const [downloading, setDownloading] = React.useState<string | null>(null)
+  const [downloadError, setDownloadError] = React.useState<string | null>(null)
 
   async function downloadDataset(
     dataset: 'sirkulasi' | 'kunjungan' | 'denda' | 'stock-opname',
   ) {
     setDownloading(dataset)
+    setDownloadError(null)
     try {
       const res = await exportReportCsvFn({ data: { dataset } })
-      const blob = new Blob([res.csv], { type: 'text/csv;charset=utf-8;' })
-      const url = URL.createObjectURL(blob)
-      const link = document.createElement('a')
-      link.href = url
-      link.download = res.filename
-      link.click()
-      URL.revokeObjectURL(url)
+      triggerCsvDownload(res.filename, res.csv)
+    } catch (err) {
+      setDownloadError(
+        err instanceof Error
+          ? err.message
+          : 'Gagal mengunduh laporan CSV. Silakan coba lagi.',
+      )
     } finally {
       setDownloading(null)
     }
@@ -117,6 +121,15 @@ function AdminReportsPage() {
           </Button>
         </div>
       </div>
+
+      {downloadError && (
+        <div className="flex items-center justify-between rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-medium text-red-700 print:hidden">
+          <span>{downloadError}</span>
+          <button type="button" onClick={() => setDownloadError(null)}>
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
 
       {/* 4 KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -319,14 +332,6 @@ function AdminReportsPage() {
                   <span>
                     {downloading === item.key ? 'Mengunduh...' : 'Unduh CSV'}
                   </span>
-                </Button>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={() => window.print()}
-                >
-                  <Printer className="h-3.5 w-3.5" />
-                  <span>Cetak PDF</span>
                 </Button>
               </div>
             </div>

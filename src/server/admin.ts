@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, or } from 'drizzle-orm'
+import { and, desc, eq, inArray, or, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import type {
   AppDatabase,
@@ -9,6 +9,12 @@ import type {
   UserStatus,
 } from '#/db/index'
 import {
+  BOOKING_STATUSES,
+  COPY_STATUSES,
+  ITEM_STATUSES,
+  REQUEST_STATUSES,
+  REVIEW_STATUSES,
+  USER_STATUSES,
   auditLogs,
   bookCopies,
   bookRequests,
@@ -24,12 +30,15 @@ import {
   users,
   visitorLogs,
 } from '#/db/index'
+import { escapeCsvCell } from '#/lib/csv'
 import { addDaysToIsoDate, diffDaysIso, getJakartaDateString } from '#/lib/date'
+import type { PublicUser } from './auth'
 import { hashPassword } from './auth'
 import {
   DAILY_FINE_IDR,
   DEFAULT_LOAN_DAYS,
   MAX_ROOM_PARTICIPANTS,
+  createRoomBookingSchema,
   hasTimeOverlap,
 } from './member'
 
@@ -42,13 +51,132 @@ export class AdminActionError extends Error {
   }
 }
 
+export function assertLibrarianSessionUser(
+  user: PublicUser | null | undefined,
+): PublicUser {
+  if (!user) {
+    throw new AdminActionError(
+      'Sesi berakhir. Silakan masuk sebagai Pustakawan.',
+      401,
+    )
+  }
+  if (user.role !== 'LIBRARIAN') {
+    throw new AdminActionError(
+      'Akses ditolak. Menu ini khusus Pustakawan / Administrator (FR-5).',
+      403,
+    )
+  }
+  return user
+}
+
+export const dashboardRangeSchema = z.object({
+  rangeDays: z.union([z.literal(1), z.literal(7), z.literal(30)]).default(7),
+})
+
+export const setMemberStatusSchema = z.object({
+  memberIds: z
+    .array(z.string().trim().min(1, 'ID anggota tidak valid'))
+    .min(1, 'Pilih minimal 1 anggota.')
+    .max(200),
+  status: z.enum(USER_STATUSES),
+})
+
+export const updateCopyStatusSchema = z.object({
+  copyId: z.string().trim().min(1, 'ID eksemplar wajib diisi'),
+  status: z.enum(COPY_STATUSES),
+})
+
+export const processBorrowSchema = z.object({
+  memberIdentifier: z
+    .string()
+    .trim()
+    .min(2, 'Masukkan ID/NIK Anggota yang valid.'),
+  barcode: z.string().trim().min(2, 'Masukkan Barcode Eksemplar Buku.'),
+})
+
+export const processReturnSchema = z.object({
+  barcodeOrBorrowId: z
+    .string()
+    .trim()
+    .min(2, 'Masukkan barcode buku atau ID transaksi.'),
+  payImmediately: z.boolean().default(false),
+})
+
+export const verifyFinePaidSchema = z.object({
+  fineId: z.string().trim().min(2, 'ID denda tidak valid.'),
+})
+
+export const curateRequestSchema = z
+  .object({
+    requestId: z.string().trim().min(2, 'ID usulan tidak valid.'),
+    status: z.enum(REQUEST_STATUSES),
+    adminNote: z.string().trim().max(1000).default(''),
+  })
+  .refine(
+    (data) => data.status !== 'REJECTED' || data.adminNote.trim().length > 0,
+    {
+      message: 'Catatan penolakan wajib diisi saat menolak usulan buku.',
+      path: ['adminNote'],
+    },
+  )
+
+export const moderateReviewSchema = z.object({
+  reviewId: z.string().trim().min(2, 'ID ulasan tidak valid.'),
+  status: z.enum(REVIEW_STATUSES),
+})
+
+export const deskCheckinSchema = z.object({
+  codeOrName: z
+    .string()
+    .trim()
+    .min(2, 'Masukkan kode anggota atau nama pengunjung.')
+    .max(150),
+  institution: z.string().trim().max(150).default(''),
+  purpose: z
+    .string()
+    .trim()
+    .min(2, 'Keperluan kunjungan wajib diisi.')
+    .max(255),
+})
+
+export const updateBookingStatusSchema = z.object({
+  bookingId: z.string().trim().min(2, 'ID reservasi tidak valid.'),
+  status: z.enum(BOOKING_STATUSES),
+})
+
+export const createAdminBookingSchema = createRoomBookingSchema.extend({
+  memberIdentifier: z
+    .string()
+    .trim()
+    .min(2, 'NIK/NPM/Email anggota pemesan wajib diisi.'),
+})
+
+export const startOpnameSessionSchema = z.object({
+  sessionName: z.string().trim().min(3, 'Nama sesi audit minimal 3 karakter').max(150),
+  notes: z.string().trim().max(500).optional(),
+})
+
+export const scanOpnameCopySchema = z.object({
+  sessionId: z.string().trim().min(2, 'ID sesi audit tidak valid.'),
+  barcode: z.string().trim().min(2, 'Barcode eksemplar wajib diisi.'),
+  verificationStatus: z.enum(ITEM_STATUSES).default('MATCHED'),
+})
+
+export const closeOpnameSessionSchema = z.object({
+  sessionId: z.string().trim().min(2, 'ID sesi audit tidak valid.'),
+})
+
+export const exportCsvDatasetSchema = z.object({
+  dataset: z.enum(['sirkulasi', 'kunjungan', 'denda', 'stock-opname']),
+})
+
 export async function getAdminDashboard(
   db: AppDatabase,
   rangeDays: 1 | 7 | 30 = 7,
   nowMs = Date.now(),
 ) {
   const today = getJakartaDateString(nowMs)
-  const rangeStartMs = nowMs - rangeDays * 86_400_000
+  const rangeStartDate = addDaysToIsoDate(today, -(rangeDays - 1))
 
   const [
     allCollections,
@@ -94,9 +222,10 @@ export async function getAdminDashboard(
   const unpaidFines = allFines.filter((f) => f.paymentStatus === 'UNPAID')
   const unpaidFinesTotal = unpaidFines.reduce((acc, f) => acc + f.fineAmount, 0)
 
-  const visitsInRange = allVisitors.filter(
-    (v) => v.visitTimestamp.getTime() >= rangeStartMs,
-  ).length
+  const visitsInRange = allVisitors.filter((v) => {
+    const d = getJakartaDateString(v.visitTimestamp.getTime())
+    return d >= rangeStartDate && d <= today
+  }).length
 
   // Build 7-day visit bar series
   const dailyChart: Array<{ date: string; label: string; count: number }> = []
@@ -285,13 +414,11 @@ export async function setMemberStatusByAdmin(
   status: UserStatus,
   nowMs = Date.now(),
 ) {
-  if (memberIds.length === 0) {
-    throw new AdminActionError('Pilih minimal 1 anggota.', 400)
-  }
+  const parsed = setMemberStatusSchema.parse({ memberIds, status })
   const existing = await db
     .select()
     .from(users)
-    .where(and(inArray(users.id, memberIds), eq(users.role, 'MEMBER')))
+    .where(and(inArray(users.id, parsed.memberIds), eq(users.role, 'MEMBER')))
 
   if (existing.length === 0) {
     throw new AdminActionError('Anggota tidak ditemukan.', 404)
@@ -300,8 +427,10 @@ export async function setMemberStatusByAdmin(
   await runBatch(db, [
     db
       .update(users)
-      .set({ status })
-      .where(and(inArray(users.id, memberIds), eq(users.role, 'MEMBER'))),
+      .set({ status: parsed.status })
+      .where(
+        and(inArray(users.id, parsed.memberIds), eq(users.role, 'MEMBER')),
+      ),
     ...existing.map((m) =>
       db.insert(auditLogs).values({
         id: `aud-${crypto.randomUUID()}`,
@@ -310,7 +439,7 @@ export async function setMemberStatusByAdmin(
         entityType: 'USER',
         entityId: m.id,
         oldValue: JSON.stringify({ status: m.status }),
-        newValue: JSON.stringify({ status }),
+        newValue: JSON.stringify({ status: parsed.status }),
         createdAt: new Date(nowMs),
       }),
     ),
@@ -446,11 +575,21 @@ export async function addBookCopyByAdmin(
   nowMs = Date.now(),
 ) {
   const parsed = addCopySchema.parse(input)
-  const dup = await db
-    .select({ id: bookCopies.id })
-    .from(bookCopies)
-    .where(eq(bookCopies.barcode, parsed.barcode))
-    .limit(1)
+  const [colRows, dup] = await Promise.all([
+    db
+      .select({ id: collections.id })
+      .from(collections)
+      .where(eq(collections.id, parsed.collectionId))
+      .limit(1),
+    db
+      .select({ id: bookCopies.id })
+      .from(bookCopies)
+      .where(eq(bookCopies.barcode, parsed.barcode))
+      .limit(1),
+  ])
+  if (!colRows.at(0)) {
+    throw new AdminActionError('Koleksi tidak ditemukan.', 404)
+  }
   if (dup.at(0)) {
     throw new AdminActionError('Barcode eksemplar sudah terdaftar.', 409)
   }
@@ -486,22 +625,23 @@ export async function updateCopyStatusByAdmin(
   status: CopyStatus,
   nowMs = Date.now(),
 ) {
+  const parsed = updateCopyStatusSchema.parse({ copyId, status })
   const rows = await db
     .select()
     .from(bookCopies)
-    .where(eq(bookCopies.id, copyId))
+    .where(eq(bookCopies.id, parsed.copyId))
     .limit(1)
   const copy = rows.at(0)
   if (!copy) {
     throw new AdminActionError('Eksemplar tidak ditemukan.', 404)
   }
-  if (copy.status === 'BORROWED' && status !== 'BORROWED') {
+  if (copy.status === 'BORROWED' && parsed.status !== 'BORROWED') {
     throw new AdminActionError(
       'Eksemplar sedang dipinjam. Proses pengembalian di menu Pinjaman terlebih dahulu.',
       400,
     )
   }
-  if (status === 'BORROWED') {
+  if (parsed.status === 'BORROWED') {
     throw new AdminActionError(
       'Status BORROWED hanya dapat ditetapkan melalui transaksi peminjaman.',
       400,
@@ -509,15 +649,18 @@ export async function updateCopyStatusByAdmin(
   }
 
   await runBatch(db, [
-    db.update(bookCopies).set({ status }).where(eq(bookCopies.id, copyId)),
+    db
+      .update(bookCopies)
+      .set({ status: parsed.status })
+      .where(eq(bookCopies.id, parsed.copyId)),
     db.insert(auditLogs).values({
       id: `aud-${crypto.randomUUID()}`,
       actorId,
       action: 'UPDATE_COPY_STATUS',
       entityType: 'BOOK_COPY',
-      entityId: copyId,
+      entityId: parsed.copyId,
       oldValue: JSON.stringify({ status: copy.status }),
-      newValue: JSON.stringify({ status }),
+      newValue: JSON.stringify({ status: parsed.status }),
       createdAt: new Date(nowMs),
     }),
   ])
@@ -685,38 +828,65 @@ export async function processBorrowByAdmin(
   const borrowId = `brw-${crypto.randomUUID()}`
   const dueDate = addDaysToIsoDate(today, DEFAULT_LOAN_DAYS)
 
-  await runBatch(db, [
-    db.insert(borrowRecords).values({
-      id: borrowId,
-      memberId: member.id,
-      librarianId,
-      bookCopyId: copyEntry.copy.id,
-      borrowDate: today,
-      dueDate,
-      returnDate: null,
-      extensionCount: 0,
-      status: 'ACTIVE',
-      createdAt: new Date(nowMs),
-    }),
-    db
-      .update(bookCopies)
-      .set({ status: 'BORROWED' })
-      .where(eq(bookCopies.id, copyEntry.copy.id)),
-    db.insert(auditLogs).values({
-      id: `aud-${crypto.randomUUID()}`,
-      actorId: librarianId,
-      action: 'BORROW_BOOK',
-      entityType: 'BORROW_RECORD',
-      entityId: borrowId,
-      oldValue: null,
-      newValue: JSON.stringify({
+  const claimed = await db
+    .update(bookCopies)
+    .set({ status: 'BORROWED' })
+    .where(
+      and(
+        eq(bookCopies.id, copyEntry.copy.id),
+        eq(bookCopies.status, 'AVAILABLE'),
+      ),
+    )
+    .returning({ id: bookCopies.id })
+
+  if (!claimed.at(0)) {
+    throw new AdminActionError(
+      `Eksemplar ${cleanBarcode} baru saja dipinjam di sesi lain.`,
+      409,
+    )
+  }
+
+  try {
+    await runBatch(db, [
+      db.insert(borrowRecords).values({
+        id: borrowId,
         memberId: member.id,
-        barcode: cleanBarcode,
+        librarianId,
+        bookCopyId: copyEntry.copy.id,
+        borrowDate: today,
         dueDate,
+        returnDate: null,
+        extensionCount: 0,
+        status: 'ACTIVE',
+        createdAt: new Date(nowMs),
       }),
-      createdAt: new Date(nowMs),
-    }),
-  ])
+      db.insert(auditLogs).values({
+        id: `aud-${crypto.randomUUID()}`,
+        actorId: librarianId,
+        action: 'BORROW_BOOK',
+        entityType: 'BORROW_RECORD',
+        entityId: borrowId,
+        oldValue: null,
+        newValue: JSON.stringify({
+          memberId: member.id,
+          barcode: cleanBarcode,
+          dueDate,
+        }),
+        createdAt: new Date(nowMs),
+      }),
+    ])
+  } catch (err) {
+    await db
+      .update(bookCopies)
+      .set({ status: 'AVAILABLE' })
+      .where(
+        and(
+          eq(bookCopies.id, copyEntry.copy.id),
+          eq(bookCopies.status, 'BORROWED'),
+        ),
+      )
+    throw err
+  }
 
   return { borrowId, dueDate, title: copyEntry.collection.title }
 }
@@ -762,15 +932,29 @@ export async function processReturnByAdmin(
   const daysOverdue = Math.max(0, diffDaysIso(match.borrow.dueDate, today))
   const fineAmount = daysOverdue * DAILY_FINE_IDR
 
+  const transitioned = await db
+    .update(borrowRecords)
+    .set({
+      status: 'RETURNED',
+      returnDate: today,
+    })
+    .where(
+      and(
+        eq(borrowRecords.id, match.borrow.id),
+        inArray(borrowRecords.status, ['ACTIVE', 'OVERDUE']),
+      ),
+    )
+    .returning({ id: borrowRecords.id })
+
+  if (!transitioned.at(0)) {
+    throw new AdminActionError(
+      'Transaksi pengembalian sudah diproses di sesi lain.',
+      409,
+    )
+  }
+
   const fineId = fineAmount > 0 ? `fin-${crypto.randomUUID()}` : null
   const ops = [
-    db
-      .update(borrowRecords)
-      .set({
-        status: 'RETURNED',
-        returnDate: today,
-      })
-      .where(eq(borrowRecords.id, match.borrow.id)),
     db
       .update(bookCopies)
       .set({ status: 'AVAILABLE' })
@@ -779,15 +963,18 @@ export async function processReturnByAdmin(
 
   if (fineId) {
     ops.push(
-      db.insert(fineRecords).values({
-        id: fineId,
-        borrowRecordId: match.borrow.id,
-        verifiedBy: payImmediately ? librarianId : null,
-        daysOverdue,
-        fineAmount,
-        paymentStatus: payImmediately ? 'PAID' : 'UNPAID',
-        paidAt: payImmediately ? new Date(nowMs) : null,
-      }),
+      db
+        .insert(fineRecords)
+        .values({
+          id: fineId,
+          borrowRecordId: match.borrow.id,
+          verifiedBy: payImmediately ? librarianId : null,
+          daysOverdue,
+          fineAmount,
+          paymentStatus: payImmediately ? 'PAID' : 'UNPAID',
+          paidAt: payImmediately ? new Date(nowMs) : null,
+        })
+        .onConflictDoNothing(),
     )
   }
 
@@ -829,10 +1016,11 @@ export async function verifyFinePaidByAdmin(
   fineId: string,
   nowMs = Date.now(),
 ) {
+  const parsed = verifyFinePaidSchema.parse({ fineId })
   const rows = await db
     .select()
     .from(fineRecords)
-    .where(eq(fineRecords.id, fineId))
+    .where(eq(fineRecords.id, parsed.fineId))
     .limit(1)
   const fine = rows.at(0)
   if (!fine) {
@@ -842,29 +1030,38 @@ export async function verifyFinePaidByAdmin(
     throw new AdminActionError('Denda ini sudah berstatus LUNAS.', 400)
   }
 
-  await runBatch(db, [
-    db
-      .update(fineRecords)
-      .set({
-        paymentStatus: 'PAID',
-        verifiedBy: librarianId,
-        paidAt: new Date(nowMs),
-      })
-      .where(eq(fineRecords.id, fineId)),
-    db.insert(auditLogs).values({
-      id: `aud-${crypto.randomUUID()}`,
-      actorId: librarianId,
-      action: 'VERIFY_FINE_PAID',
-      entityType: 'FINE_RECORD',
-      entityId: fineId,
-      oldValue: JSON.stringify({ paymentStatus: 'UNPAID' }),
-      newValue: JSON.stringify({
-        paymentStatus: 'PAID',
-        fineAmount: fine.fineAmount,
-      }),
-      createdAt: new Date(nowMs),
+  const paid = await db
+    .update(fineRecords)
+    .set({
+      paymentStatus: 'PAID',
+      verifiedBy: librarianId,
+      paidAt: new Date(nowMs),
+    })
+    .where(
+      and(
+        eq(fineRecords.id, parsed.fineId),
+        eq(fineRecords.paymentStatus, 'UNPAID'),
+      ),
+    )
+    .returning({ id: fineRecords.id })
+
+  if (!paid.at(0)) {
+    throw new AdminActionError('Denda ini sudah dilunasi di sesi lain.', 409)
+  }
+
+  await db.insert(auditLogs).values({
+    id: `aud-${crypto.randomUUID()}`,
+    actorId: librarianId,
+    action: 'VERIFY_FINE_PAID',
+    entityType: 'FINE_RECORD',
+    entityId: parsed.fineId,
+    oldValue: JSON.stringify({ paymentStatus: 'UNPAID' }),
+    newValue: JSON.stringify({
+      paymentStatus: 'PAID',
+      fineAmount: fine.fineAmount,
     }),
-  ])
+    createdAt: new Date(nowMs),
+  })
 
   return { ok: true }
 }
@@ -927,10 +1124,18 @@ export async function curateRequestByAdmin(
   adminNote: string,
   nowMs = Date.now(),
 ) {
+  const parsed = curateRequestSchema.safeParse({ requestId, status, adminNote })
+  if (!parsed.success) {
+    throw new AdminActionError(
+      parsed.error.issues[0]?.message ?? 'Data kurasi tidak valid.',
+      400,
+    )
+  }
+
   const rows = await db
     .select()
     .from(bookRequests)
-    .where(eq(bookRequests.id, requestId))
+    .where(eq(bookRequests.id, parsed.data.requestId))
     .limit(1)
   const existing = rows.at(0)
   if (!existing) {
@@ -941,19 +1146,22 @@ export async function curateRequestByAdmin(
     db
       .update(bookRequests)
       .set({
-        status,
-        adminNote: adminNote.trim() || null,
+        status: parsed.data.status,
+        adminNote: parsed.data.adminNote || null,
         reviewedBy: librarianId,
       })
-      .where(eq(bookRequests.id, requestId)),
+      .where(eq(bookRequests.id, parsed.data.requestId)),
     db.insert(auditLogs).values({
       id: `aud-${crypto.randomUUID()}`,
       actorId: librarianId,
       action: 'CURATE_BOOK_REQUEST',
       entityType: 'BOOK_REQUEST',
-      entityId: requestId,
+      entityId: parsed.data.requestId,
       oldValue: JSON.stringify({ status: existing.status }),
-      newValue: JSON.stringify({ status, adminNote }),
+      newValue: JSON.stringify({
+        status: parsed.data.status,
+        adminNote: parsed.data.adminNote,
+      }),
       createdAt: new Date(nowMs),
     }),
   ])
@@ -968,10 +1176,18 @@ export async function moderateReviewByAdmin(
   status: ReviewStatus,
   nowMs = Date.now(),
 ) {
+  const parsed = moderateReviewSchema.safeParse({ reviewId, status })
+  if (!parsed.success) {
+    throw new AdminActionError(
+      parsed.error.issues[0]?.message ?? 'Data moderasi tidak valid.',
+      400,
+    )
+  }
+
   const rows = await db
     .select()
     .from(reviews)
-    .where(eq(reviews.id, reviewId))
+    .where(eq(reviews.id, parsed.data.reviewId))
     .limit(1)
   const existing = rows.at(0)
   if (!existing) {
@@ -979,15 +1195,18 @@ export async function moderateReviewByAdmin(
   }
 
   await runBatch(db, [
-    db.update(reviews).set({ status }).where(eq(reviews.id, reviewId)),
+    db
+      .update(reviews)
+      .set({ status: parsed.data.status })
+      .where(eq(reviews.id, parsed.data.reviewId)),
     db.insert(auditLogs).values({
       id: `aud-${crypto.randomUUID()}`,
       actorId: librarianId,
       action: 'MODERATE_REVIEW',
       entityType: 'REVIEW',
-      entityId: reviewId,
+      entityId: parsed.data.reviewId,
       oldValue: JSON.stringify({ status: existing.status }),
-      newValue: JSON.stringify({ status }),
+      newValue: JSON.stringify({ status: parsed.data.status }),
       createdAt: new Date(nowMs),
     }),
   ])
@@ -1025,10 +1244,14 @@ export async function recordAdminDeskCheckin(
   },
   nowMs = Date.now(),
 ) {
-  const raw = input.codeOrName.trim()
-  if (raw.length < 2) {
-    throw new AdminActionError('Masukkan kode anggota atau nama pengunjung.', 400)
+  const parsed = deskCheckinSchema.safeParse(input)
+  if (!parsed.success) {
+    throw new AdminActionError(
+      parsed.error.issues[0]?.message ?? 'Data presensi tidak valid.',
+      400,
+    )
   }
+  const raw = parsed.data.codeOrName
 
   const matched = await db
     .select()
@@ -1045,8 +1268,8 @@ export async function recordAdminDeskCheckin(
     guestName: member ? member.fullName : raw,
     guestInstitution: member
       ? member.institution
-      : input.institution.trim() || 'Umum',
-    purpose: input.purpose.trim() || 'Kunjungan Perpustakaan',
+      : parsed.data.institution || 'Umum',
+    purpose: parsed.data.purpose,
     isRegisteredMember: Boolean(member),
     visitTimestamp: new Date(nowMs),
   })
@@ -1109,26 +1332,44 @@ export async function updateBookingStatusByAdmin(
   status: BookingStatus,
   nowMs = Date.now(),
 ) {
+  const parsed = updateBookingStatusSchema.safeParse({ bookingId, status })
+  if (!parsed.success) {
+    throw new AdminActionError(
+      parsed.error.issues[0]?.message ?? 'Data status booking tidak valid.',
+      400,
+    )
+  }
+
   const rows = await db
     .select()
     .from(roomBookings)
-    .where(eq(roomBookings.id, bookingId))
+    .where(eq(roomBookings.id, parsed.data.bookingId))
     .limit(1)
   const existing = rows.at(0)
   if (!existing) {
     throw new AdminActionError('Reservasi ruang tidak ditemukan.', 404)
   }
 
+  if (existing.status === 'CANCELLED' || existing.status === 'COMPLETED') {
+    throw new AdminActionError(
+      `Reservasi yang sudah berstatus ${existing.status} tidak dapat diubah kembali.`,
+      400,
+    )
+  }
+
   await runBatch(db, [
-    db.update(roomBookings).set({ status }).where(eq(roomBookings.id, bookingId)),
+    db
+      .update(roomBookings)
+      .set({ status: parsed.data.status })
+      .where(eq(roomBookings.id, parsed.data.bookingId)),
     db.insert(auditLogs).values({
       id: `aud-${crypto.randomUUID()}`,
       actorId: librarianId,
       action: 'ADMIN_UPDATE_BOOKING_STATUS',
       entityType: 'ROOM_BOOKING',
-      entityId: bookingId,
+      entityId: parsed.data.bookingId,
       oldValue: JSON.stringify({ status: existing.status }),
-      newValue: JSON.stringify({ status }),
+      newValue: JSON.stringify({ status: parsed.data.status }),
       createdAt: new Date(nowMs),
     }),
   ])
@@ -1149,12 +1390,28 @@ export async function createBookingByAdmin(
   },
   nowMs = Date.now(),
 ) {
-  if (input.startTime >= input.endTime) {
+  const parsed = createAdminBookingSchema.safeParse(input)
+  if (!parsed.success) {
+    throw new AdminActionError(
+      parsed.error.issues[0]?.message ?? 'Data booking ruang tidak valid.',
+      400,
+    )
+  }
+
+  const data = parsed.data
+  if (data.startTime >= data.endTime) {
     throw new AdminActionError('Jam selesai harus setelah jam mulai.', 400)
   }
+  if (data.startTime < '08:00' || data.endTime > '18:00') {
+    throw new AdminActionError(
+      'Jam operasional ruang diskusi hanya 08:00 - 18:00 WIB.',
+      400,
+    )
+  }
   if (
-    input.participantsCount < 1 ||
-    input.participantsCount > MAX_ROOM_PARTICIPANTS
+    !Number.isInteger(data.participantsCount) ||
+    data.participantsCount < 1 ||
+    data.participantsCount > MAX_ROOM_PARTICIPANTS
   ) {
     throw new AdminActionError(
       `Jumlah peserta harus antara 1 sampai ${MAX_ROOM_PARTICIPANTS} orang (BR-6).`,
@@ -1162,19 +1419,52 @@ export async function createBookingByAdmin(
     )
   }
 
-  const memberRows = await db
-    .select()
-    .from(users)
-    .where(
-      or(
-        eq(users.nikNpm, input.memberIdentifier.trim()),
-        eq(users.email, input.memberIdentifier.trim().toLowerCase()),
-      ),
-    )
-    .limit(1)
+  const [memberRows, roomRows] = await Promise.all([
+    db
+      .select()
+      .from(users)
+      .where(
+        or(
+          eq(users.nikNpm, data.memberIdentifier),
+          eq(users.email, data.memberIdentifier.toLowerCase()),
+        ),
+      )
+      .limit(1),
+    db
+      .select()
+      .from(discussionRooms)
+      .where(
+        and(
+          eq(discussionRooms.id, data.roomId),
+          eq(discussionRooms.isActive, true),
+        ),
+      )
+      .limit(1),
+  ])
+
   const member = memberRows.at(0)
   if (!member) {
     throw new AdminActionError('Anggota pemesan tidak ditemukan.', 404)
+  }
+  if (member.status !== 'ACTIVE') {
+    throw new AdminActionError(
+      'Akun anggota sedang ditangguhkan (SUSPENDED).',
+      403,
+    )
+  }
+
+  const room = roomRows.at(0)
+  if (!room) {
+    throw new AdminActionError(
+      'Ruang diskusi tidak ditemukan atau sedang nonaktif.',
+      404,
+    )
+  }
+  if (data.participantsCount > room.maxCapacity) {
+    throw new AdminActionError(
+      `Kapasitas ${room.roomName} maksimal ${room.maxCapacity} orang (BR-6).`,
+      400,
+    )
   }
 
   const existing = await db
@@ -1182,14 +1472,14 @@ export async function createBookingByAdmin(
     .from(roomBookings)
     .where(
       and(
-        eq(roomBookings.roomId, input.roomId),
-        eq(roomBookings.bookingDate, input.bookingDate),
+        eq(roomBookings.roomId, data.roomId),
+        eq(roomBookings.bookingDate, data.bookingDate),
         inArray(roomBookings.status, ['SCHEDULED', 'ACTIVE']),
       ),
     )
 
   const conflict = existing.find((b) =>
-    hasTimeOverlap(input.startTime, input.endTime, b.startTime, b.endTime),
+    hasTimeOverlap(data.startTime, data.endTime, b.startTime, b.endTime),
   )
   if (conflict) {
     throw new AdminActionError(
@@ -1202,13 +1492,13 @@ export async function createBookingByAdmin(
   await runBatch(db, [
     db.insert(roomBookings).values({
       id,
-      roomId: input.roomId,
+      roomId: data.roomId,
       userId: member.id,
-      bookingDate: input.bookingDate,
-      startTime: input.startTime,
-      endTime: input.endTime,
-      participantsCount: input.participantsCount,
-      purpose: input.purpose.trim(),
+      bookingDate: data.bookingDate,
+      startTime: data.startTime,
+      endTime: data.endTime,
+      participantsCount: data.participantsCount,
+      purpose: data.purpose,
       status: 'SCHEDULED',
     }),
     db.insert(auditLogs).values({
@@ -1218,7 +1508,7 @@ export async function createBookingByAdmin(
       entityType: 'ROOM_BOOKING',
       entityId: id,
       oldValue: null,
-      newValue: JSON.stringify({ ...input, userId: member.id }),
+      newValue: JSON.stringify({ ...data, userId: member.id }),
       createdAt: new Date(nowMs),
     }),
   ])
@@ -1226,12 +1516,16 @@ export async function createBookingByAdmin(
   return { id }
 }
 
-export async function getStockOpnameOverview(db: AppDatabase) {
+export async function getStockOpnameOverview(
+  db: AppDatabase,
+  nowMs = Date.now(),
+) {
+  const today = getJakartaDateString(nowMs)
   const [sessionsList, items, allCopies, allCols] = await Promise.all([
     db
       .select()
       .from(stockOpnameSessions)
-      .orderBy(desc(stockOpnameSessions.startDate)),
+      .orderBy(desc(stockOpnameSessions.startDate), desc(sql`rowid`)),
     db.select().from(stockOpnameItems),
     db.select().from(bookCopies).orderBy(bookCopies.barcode),
     db.select().from(collections),
@@ -1260,7 +1554,12 @@ export async function getStockOpnameOverview(db: AppDatabase) {
     }
   })
 
+  const auditableCopies = copyChecklist.filter(
+    (c) => c.copyStatus === 'AVAILABLE' || c.verificationStatus !== null,
+  ).length
+
   return {
+    today,
     sessions: sessionsList,
     activeSession,
     copyChecklist,
@@ -1270,6 +1569,7 @@ export async function getStockOpnameOverview(db: AppDatabase) {
     missingCount: copyChecklist.filter(
       (c) => c.verificationStatus === 'MISSING',
     ).length,
+    auditableCopies,
     totalCopies: copyChecklist.length,
   }
 }
@@ -1281,6 +1581,14 @@ export async function startOpnameSessionByAdmin(
   notes?: string,
   nowMs = Date.now(),
 ) {
+  const parsed = startOpnameSessionSchema.safeParse({ sessionName, notes })
+  if (!parsed.success) {
+    throw new AdminActionError(
+      parsed.error.issues[0]?.message ?? 'Data sesi audit tidak valid.',
+      400,
+    )
+  }
+
   const openRows = await db
     .select()
     .from(stockOpnameSessions)
@@ -1299,11 +1607,11 @@ export async function startOpnameSessionByAdmin(
     db.insert(stockOpnameSessions).values({
       id,
       conductedBy: librarianId,
-      sessionName: sessionName.trim() || `Audit Rak ${today}`,
+      sessionName: parsed.data.sessionName || `Audit Rak ${today}`,
       startDate: today,
       endDate: null,
       status: 'OPEN',
-      notes: notes?.trim() || null,
+      notes: parsed.data.notes || null,
     }),
     db.insert(auditLogs).values({
       id: `aud-${crypto.randomUUID()}`,
@@ -1312,7 +1620,10 @@ export async function startOpnameSessionByAdmin(
       entityType: 'STOCK_OPNAME_SESSION',
       entityId: id,
       oldValue: null,
-      newValue: JSON.stringify({ sessionName, startDate: today }),
+      newValue: JSON.stringify({
+        sessionName: parsed.data.sessionName,
+        startDate: today,
+      }),
       createdAt: new Date(nowMs),
     }),
   ])
@@ -1327,10 +1638,22 @@ export async function scanOpnameCopyByAdmin(
   verificationStatus: 'MATCHED' | 'MISSING' = 'MATCHED',
   nowMs = Date.now(),
 ) {
+  const parsed = scanOpnameCopySchema.safeParse({
+    sessionId,
+    barcode,
+    verificationStatus,
+  })
+  if (!parsed.success) {
+    throw new AdminActionError(
+      parsed.error.issues[0]?.message ?? 'Data pemindaian audit tidak valid.',
+      400,
+    )
+  }
+
   const sessionRows = await db
     .select()
     .from(stockOpnameSessions)
-    .where(eq(stockOpnameSessions.id, sessionId))
+    .where(eq(stockOpnameSessions.id, parsed.data.sessionId))
     .limit(1)
   const session = sessionRows.at(0)
   if (!session || session.status !== 'OPEN') {
@@ -1340,56 +1663,82 @@ export async function scanOpnameCopyByAdmin(
   const copyRows = await db
     .select()
     .from(bookCopies)
-    .where(eq(bookCopies.barcode, barcode.trim()))
+    .where(eq(bookCopies.barcode, parsed.data.barcode))
     .limit(1)
   const copy = copyRows.at(0)
   if (!copy) {
     throw new AdminActionError(
-      `Barcode "${barcode.trim()}" tidak ditemukan di daftar eksemplar.`,
+      `Barcode "${parsed.data.barcode}" tidak ditemukan di daftar eksemplar.`,
       404,
     )
   }
-
-  const existingItem = await db
-    .select()
-    .from(stockOpnameItems)
-    .where(
-      and(
-        eq(stockOpnameItems.sessionId, sessionId),
-        eq(stockOpnameItems.bookCopyId, copy.id),
-      ),
+  if (copy.status === 'BORROWED') {
+    throw new AdminActionError(
+      `Eksemplar ${copy.barcode} sedang dipinjam pemustaka dan tidak dapat diaudit di rak.`,
+      400,
     )
-    .limit(1)
+  }
 
-  if (existingItem.at(0)) {
-    await db
-      .update(stockOpnameItems)
-      .set({
-        verificationStatus,
+  const nextCopyStatus: CopyStatus | null =
+    parsed.data.verificationStatus === 'MISSING' && copy.status === 'AVAILABLE'
+      ? 'LOST'
+      : parsed.data.verificationStatus === 'MATCHED' && copy.status === 'LOST'
+        ? 'AVAILABLE'
+        : null
+
+  const ops = [
+    db
+      .insert(stockOpnameItems)
+      .values({
+        id: `opi-${crypto.randomUUID()}`,
+        sessionId: parsed.data.sessionId,
+        bookCopyId: copy.id,
         scannedBy: librarianId,
         scannedAt: new Date(nowMs),
+        verificationStatus: parsed.data.verificationStatus,
+        notes: null,
       })
-      .where(eq(stockOpnameItems.id, existingItem[0].id))
-  } else {
-    await db.insert(stockOpnameItems).values({
-      id: `opi-${crypto.randomUUID()}`,
-      sessionId,
-      bookCopyId: copy.id,
-      scannedBy: librarianId,
-      scannedAt: new Date(nowMs),
-      verificationStatus,
-      notes: null,
-    })
-  }
+      .onConflictDoUpdate({
+        target: [stockOpnameItems.sessionId, stockOpnameItems.bookCopyId],
+        set: {
+          verificationStatus: parsed.data.verificationStatus,
+          scannedBy: librarianId,
+          scannedAt: new Date(nowMs),
+        },
+      }),
+    ...(nextCopyStatus
+      ? [
+          db
+            .update(bookCopies)
+            .set({ status: nextCopyStatus })
+            .where(eq(bookCopies.id, copy.id)),
+        ]
+      : []),
+    db.insert(auditLogs).values({
+      id: `aud-${crypto.randomUUID()}`,
+      actorId: librarianId,
+      action: 'SCAN_OPNAME_COPY',
+      entityType: 'BOOK_COPY',
+      entityId: copy.id,
+      oldValue: JSON.stringify({ status: copy.status }),
+      newValue: JSON.stringify({
+        sessionId: parsed.data.sessionId,
+        barcode: copy.barcode,
+        verificationStatus: parsed.data.verificationStatus,
+        copyStatus: nextCopyStatus ?? copy.status,
+      }),
+      createdAt: new Date(nowMs),
+    }),
+  ] as Parameters<AppDatabase['batch']>[0][number][]
 
-  if (verificationStatus === 'MISSING' && copy.status === 'AVAILABLE') {
-    await db
-      .update(bookCopies)
-      .set({ status: 'LOST' })
-      .where(eq(bookCopies.id, copy.id))
-  }
+  const [firstOp, ...restOps] = ops
+  await runBatch(db, [firstOp, ...restOps])
 
-  return { copyId: copy.id, barcode: copy.barcode, verificationStatus }
+  return {
+    copyId: copy.id,
+    barcode: copy.barcode,
+    verificationStatus: parsed.data.verificationStatus,
+  }
 }
 
 export async function closeOpnameSessionByAdmin(
@@ -1398,14 +1747,28 @@ export async function closeOpnameSessionByAdmin(
   sessionId: string,
   nowMs = Date.now(),
 ) {
-  const sessionRows = await db
-    .select()
-    .from(stockOpnameSessions)
-    .where(eq(stockOpnameSessions.id, sessionId))
-    .limit(1)
-  const session = sessionRows.at(0)
-  if (!session || session.status !== 'OPEN') {
-    throw new AdminActionError('Sesi Stock Opname tidak berstatus OPEN.', 400)
+  const parsed = closeOpnameSessionSchema.safeParse({ sessionId })
+  if (!parsed.success) {
+    throw new AdminActionError('ID sesi audit tidak valid.', 400)
+  }
+
+  const today = getJakartaDateString(nowMs)
+  const closedRows = await db
+    .update(stockOpnameSessions)
+    .set({ status: 'CLOSED', endDate: today })
+    .where(
+      and(
+        eq(stockOpnameSessions.id, parsed.data.sessionId),
+        eq(stockOpnameSessions.status, 'OPEN'),
+      ),
+    )
+    .returning({ id: stockOpnameSessions.id })
+
+  if (!closedRows.at(0)) {
+    throw new AdminActionError(
+      'Sesi Stock Opname tidak ditemukan atau sudah ditutup.',
+      409,
+    )
   }
 
   const [allCopies, scannedItems] = await Promise.all([
@@ -1413,37 +1776,57 @@ export async function closeOpnameSessionByAdmin(
     db
       .select()
       .from(stockOpnameItems)
-      .where(eq(stockOpnameItems.sessionId, sessionId)),
+      .where(eq(stockOpnameItems.sessionId, parsed.data.sessionId)),
   ])
 
   const scannedCopyIds = new Set(scannedItems.map((i) => i.bookCopyId))
   const unscannedAvailable = allCopies.filter(
-    (c) => !scannedCopyIds.has(c.id) && c.status !== 'BORROWED',
+    (c) => !scannedCopyIds.has(c.id) && c.status === 'AVAILABLE',
   )
 
-  const today = getJakartaDateString(nowMs)
-  const ops: Parameters<AppDatabase['batch']>[0] = [
-    db
-      .update(stockOpnameSessions)
-      .set({ status: 'CLOSED', endDate: today })
-      .where(eq(stockOpnameSessions.id, sessionId)),
-    ...unscannedAvailable.map((c) =>
-      db.insert(stockOpnameItems).values({
-        id: `opi-${crypto.randomUUID()}`,
-        sessionId,
-        bookCopyId: c.id,
-        scannedBy: librarianId,
-        scannedAt: new Date(nowMs),
-        verificationStatus: 'MISSING',
-        notes: 'Tidak terpindai saat penutupan sesi (FR-32)',
-      }),
-    ),
+  const ops = [] as Parameters<AppDatabase['batch']>[0][number][]
+  const chunkSize = 10
+  for (let idx = 0; idx < unscannedAvailable.length; idx += chunkSize) {
+    const chunk = unscannedAvailable.slice(idx, idx + chunkSize)
+    ops.push(
+      db
+        .insert(stockOpnameItems)
+        .values(
+          chunk.map((c) => ({
+            id: `opi-${crypto.randomUUID()}`,
+            sessionId: parsed.data.sessionId,
+            bookCopyId: c.id,
+            scannedBy: librarianId,
+            scannedAt: new Date(nowMs),
+            verificationStatus: 'MISSING' as const,
+            notes: 'Tidak terpindai saat penutupan sesi (FR-32)',
+          })),
+        )
+        .onConflictDoNothing(),
+    )
+    ops.push(
+      db
+        .update(bookCopies)
+        .set({ status: 'LOST' })
+        .where(
+          and(
+            inArray(
+              bookCopies.id,
+              chunk.map((c) => c.id),
+            ),
+            eq(bookCopies.status, 'AVAILABLE'),
+          ),
+        ),
+    )
+  }
+
+  ops.push(
     db.insert(auditLogs).values({
       id: `aud-${crypto.randomUUID()}`,
       actorId: librarianId,
       action: 'CLOSE_OPNAME_SESSION',
       entityType: 'STOCK_OPNAME_SESSION',
-      entityId: sessionId,
+      entityId: parsed.data.sessionId,
       oldValue: JSON.stringify({ status: 'OPEN' }),
       newValue: JSON.stringify({
         status: 'CLOSED',
@@ -1452,9 +1835,11 @@ export async function closeOpnameSessionByAdmin(
       }),
       createdAt: new Date(nowMs),
     }),
-  ]
+  )
 
-  await runBatch(db, ops)
+  const [firstOp, ...restOps] = ops
+  await runBatch(db, [firstOp, ...restOps])
+
   return {
     closed: true,
     markedMissingCount: unscannedAvailable.length,
@@ -1554,12 +1939,13 @@ export async function buildCsvExport(
   db: AppDatabase,
   dataset: 'sirkulasi' | 'kunjungan' | 'denda' | 'stock-opname',
 ): Promise<{ filename: string; csv: string }> {
-  const escapeCsv = (val: string | number | null | undefined) => {
-    const s = String(val ?? '')
-    return `"${s.replace(/"/g, '""')}"`
+  const parsed = exportCsvDatasetSchema.safeParse({ dataset })
+  if (!parsed.success) {
+    throw new AdminActionError('Jenis dataset ekspor CSV tidak valid.', 400)
   }
+  const target = parsed.data.dataset
 
-  if (dataset === 'sirkulasi') {
+  if (target === 'sirkulasi') {
     const rows = await listCirculationTransactions(db)
     const header = [
       'ID Transaksi',
@@ -1586,16 +1972,16 @@ export async function buildCsvExport(
         r.fineAmount,
         r.status,
       ]
-        .map(escapeCsv)
+        .map(escapeCsvCell)
         .join(','),
     )
     return {
       filename: 'laporan-sirkulasi-freedom.csv',
-      csv: [header.map(escapeCsv).join(','), ...lines].join('\n'),
+      csv: [header.map(escapeCsvCell).join(','), ...lines].join('\n'),
     }
   }
 
-  if (dataset === 'kunjungan') {
+  if (target === 'kunjungan') {
     const rows = await listAdminVisitors(db)
     const header = [
       'ID Log',
@@ -1616,16 +2002,16 @@ export async function buildCsvExport(
         r.isRegisteredMember ? 'Ya' : 'Umum',
         new Date(r.visitTimestamp).toISOString(),
       ]
-        .map(escapeCsv)
+        .map(escapeCsvCell)
         .join(','),
     )
     return {
       filename: 'laporan-kunjungan-freedom.csv',
-      csv: [header.map(escapeCsv).join(','), ...lines].join('\n'),
+      csv: [header.map(escapeCsvCell).join(','), ...lines].join('\n'),
     }
   }
 
-  if (dataset === 'denda') {
+  if (target === 'denda') {
     const rows = (await listCirculationTransactions(db)).filter(
       (r) => r.fineAmount > 0,
     )
@@ -1648,12 +2034,12 @@ export async function buildCsvExport(
         r.fineAmount,
         r.fineStatus ?? 'BELUM_DIKEMBALIKAN',
       ]
-        .map(escapeCsv)
+        .map(escapeCsvCell)
         .join(','),
     )
     return {
       filename: 'laporan-denda-freedom.csv',
-      csv: [header.map(escapeCsv).join(','), ...lines].join('\n'),
+      csv: [header.map(escapeCsvCell).join(','), ...lines].join('\n'),
     }
   }
 
@@ -1673,11 +2059,11 @@ export async function buildCsvExport(
       c.copyStatus,
       c.verificationStatus ?? 'BELUM_TERPINDAI',
     ]
-      .map(escapeCsv)
+      .map(escapeCsvCell)
       .join(','),
   )
   return {
     filename: 'laporan-stock-opname-freedom.csv',
-    csv: [header.map(escapeCsv).join(','), ...lines].join('\n'),
+    csv: [header.map(escapeCsvCell).join(','), ...lines].join('\n'),
   }
 }
