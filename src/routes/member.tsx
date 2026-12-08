@@ -1,8 +1,17 @@
-import { createFileRoute, Link, redirect, useNavigate } from '@tanstack/react-router'
-import { FreedomBrand } from '#/components/brand/FreedomLogo'
-import { Badge } from '#/components/ui/badge'
-import { Button } from '#/components/ui/button'
-import { getCurrentUserFn, logoutFn } from '#/server/auth-fns'
+import { Outlet, createFileRoute, redirect } from '@tanstack/react-router'
+import { PortalShell  } from '#/components/layout/PortalShell'
+import type {PortalNavItem} from '#/components/layout/PortalShell';
+import { getCurrentUserFn } from '#/server/auth-fns'
+import { getMemberDashboardFn } from '#/server/member-fns'
+
+const MEMBER_NAV_ITEMS: PortalNavItem[] = [
+  { label: 'Beranda', to: '/member', exact: true, icon: 'home' },
+  { label: 'Katalog OPAC', to: '/opac', icon: 'opac' },
+  { label: 'Pinjaman Saya', to: '/member/pinjaman', icon: 'loans' },
+  { label: 'Usulan Buku', to: '/member/usulan', icon: 'requests' },
+  { label: 'Ruang Diskusi', to: '/member/ruang-diskusi', icon: 'rooms' },
+  { label: 'Profil & Akun', to: '/member/profil', icon: 'profile' },
+]
 
 export const Route = createFileRoute('/member')({
   beforeLoad: async () => {
@@ -12,52 +21,31 @@ export const Route = createFileRoute('/member')({
     }
     return { user }
   },
-  loader: ({ context }) => ({ user: context.user }),
-  component: MemberEntryPage,
+  loader: async ({ context }) => {
+    const dashboard = await getMemberDashboardFn()
+    return { user: context.user, dashboard }
+  },
+  component: MemberLayout,
 })
 
-function MemberEntryPage() {
-  const { user } = Route.useLoaderData()
-  const navigate = useNavigate()
+function MemberLayout() {
+  const { user, dashboard } = Route.useLoaderData()
+
+  const statusText = dashboard.hasBlockingOverdueOrFine
+    ? `Ada Denda · Rp ${dashboard.unpaidFineTotal.toLocaleString('id-ID')}`
+    : 'Anggota Aktif · Bebas Denda'
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] p-6 sm:p-10">
-      <div className="mx-auto max-w-3xl rounded-xl border border-[#E5E7EB] bg-white p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E7EB] pb-4">
-          <FreedomBrand subtitle="Portal Pemustaka" />
-          <div className="flex items-center gap-3">
-            <Badge variant="success">Anggota Aktif · {user.nikNpm}</Badge>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={async () => {
-                await logoutFn()
-                await navigate({ to: '/login' })
-              }}
-            >
-              Keluar
-            </Button>
-          </div>
-        </div>
-
-        <div className="mt-6 space-y-3">
-          <h1 className="text-xl font-bold text-[#111827]">
-            Selamat datang, {user.fullName}
-          </h1>
-          <p className="text-sm text-[#6B7280]">
-            Sesi autentikasi HttpOnly Anda aktif ({user.institution} · Kuota
-            maksimal {user.maxLoanQuota} buku).
-          </p>
-          <div className="pt-2">
-            <Link
-              to="/opac"
-              className="inline-flex h-10 items-center rounded-lg bg-[#87000E] px-4 text-xs font-semibold text-white hover:bg-[#6B1822]"
-            >
-              Jelajahi Katalog OPAC
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
+    <PortalShell
+      user={user}
+      portalLabel="Portal Pemustaka"
+      navItems={MEMBER_NAV_ITEMS}
+      searchPlaceholder="Cari judul koleksi, penulis, subjek DDC, ISBN..."
+      statusText={statusText}
+      statusTone={dashboard.hasBlockingOverdueOrFine ? 'danger' : 'success'}
+      profileTo="/member/profil"
+    >
+      <Outlet />
+    </PortalShell>
   )
 }

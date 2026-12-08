@@ -38,7 +38,8 @@ export function FreedomBrand({
       <div className="flex flex-col text-left leading-tight">
         <span
           className={cn(
-            'text-sm font-bold tracking-tight',
+            'font-bold tracking-tight whitespace-nowrap',
+            compact ? 'text-[13px]' : 'text-sm',
             dark ? 'text-white' : 'text-[#111827]',
           )}
         >
