@@ -12,11 +12,11 @@ pnpm db:migrate:local
 pnpm dev
 ```
 
-Buka `http://localhost:3000`.
+Buka `http://localhost:3000` (atau kunjungi deployment produksi: `https://perpustakaan-freedom.bdrrhmnhnn.workers.dev`).
 
-### Akun Demo (Seed)
-- **Anggota:** `ernst@freedom.or.id` / `MEM-0019` · kata sandi `freedom123`
-- **Pustakawan:** `admin@freedom.or.id` / `LIB-001` · kata sandi `freedom123`
+### Akun Demo Siap Pakai (Seed)
+- **Pustakawan:** `admin@freedom.or.id` / `LIB-001` (sandi: `freedom123`)
+- **Anggota:** `ernst@freedom.or.id` / `MEM-0019` (sandi: `freedom123`)
 
 ## Pengujian & Pemeriksaan
 
