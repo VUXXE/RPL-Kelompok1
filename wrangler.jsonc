@@ -8,7 +8,7 @@
     {
       "binding": "DB",
       "database_name": "perpustakaan-freedom-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "db7de995-bfbd-4128-ac3e-e3cdedc2b9bb",
       "migrations_dir": "drizzle"
     }
   ]

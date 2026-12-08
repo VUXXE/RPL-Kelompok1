@@ -14,7 +14,7 @@
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "wrangler d1 migrations apply perpustakaan-freedom-db --local -y",
-    "db:migrate:remote": "wrangler d1 migrations apply perpustakaan-freedom-db --remote",
+    "db:migrate:remote": "wrangler d1 migrations apply perpustakaan-freedom-db --remote -y",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "lint": "eslint",
