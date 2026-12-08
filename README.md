@@ -42,3 +42,13 @@ pnpm build
    ```bash
    pnpm deploy
    ```
+
+## Dokumentasi RPL
+
+Seluruh dokumen akademik & pengujian RPL tersimpan rapi di folder [`docs/`](./docs):
+- [Cover.docx](./docs/Cover.docx), [Nama Kelompok.docx](./docs/Nama%20Kelompok.docx), [Latar Belakang.docx](./docs/Latar%20Belakang.docx), [SRS.docx](./docs/SRS.docx)
+- Diagram UML & Database (`.drawio`): Use Case, Activity, Class, Object, Sequence, State Machine, dan ERD
+- [Figma.md](./docs/Figma.md) & [Figma.docx](./docs/Figma.docx)
+- [Github.md](./docs/Github.md) & [Github.docx](./docs/Github.docx)
+- [`[TESTING] Test_Case_Black_Box.docx`](./docs/%5BTESTING%5D%20Test_Case_Black_Box.docx)
+- [`[TESTING] Test_Case_White_Box_Sirkulasi.docx`](./docs/%5BTESTING%5D%20Test_Case_White_Box_Sirkulasi.docx)
