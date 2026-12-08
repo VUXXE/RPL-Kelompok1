@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@import 'tw-animate-css';
+
+:root {
+  /* 01 Primitives */
+  --color-crimson-50: #fdf2f3;
+  --color-crimson-100: #fce7e9;
+  --color-crimson-500: #ff1a24;
+  --color-crimson-700: #87000e;
+  --color-crimson-800: #6b1822;
+  --color-crimson-900: #4a0d14;
+
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f9fafb;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-150: #edeef0;
+  --color-neutral-200: #e5e7eb;
+  --color-neutral-300: #d1d5db;
+  --color-neutral-500: #6b7280;
+  --color-neutral-700: #374151;
+  --color-neutral-800: #1f2937;
+  --color-neutral-900: #111827;
+  --color-neutral-950: #0e0506;
+
+  /* 02 Semantic */
+  --surface-canvas: var(--color-neutral-0);
+  --surface-subtle: var(--color-neutral-150);
+  --surface-hover: var(--color-neutral-100);
+  --surface-hero: var(--color-neutral-950);
+
+  --text-primary: var(--color-neutral-900);
+  --text-secondary: var(--color-neutral-800);
+  --text-tab-inactive: var(--color-neutral-700);
+  --text-muted: var(--color-neutral-500);
+  --text-placeholder: var(--color-neutral-500);
+  --text-on-brand: var(--color-neutral-0);
+  --text-on-dark: var(--color-neutral-200);
+
+  --brand-primary: var(--color-crimson-700);
+  --brand-primary-hover: var(--color-crimson-800);
+  --brand-accent: var(--color-crimson-500);
+  --brand-tint: var(--color-crimson-100);
+
+  --border-default: var(--color-neutral-300);
+  --border-subtle: var(--color-neutral-200);
+  --border-focus: var(--color-crimson-800);
+
+  --status-success: #16a34a;
+  --status-warning: #d97706;
+  --status-danger: #dc2626;
+
+  /* Tailwind / shadcn compatibility mappings */
+  --background: var(--surface-canvas);
+  --foreground: var(--text-primary);
+  --card: var(--surface-canvas);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-canvas);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--text-on-brand);
+  --secondary: var(--surface-subtle);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--surface-hover);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--brand-tint);
+  --accent-foreground: var(--brand-primary);
+  --destructive: var(--status-danger);
+  --destructive-foreground: var(--text-on-brand);
+  --border: var(--border-subtle);
+  --input: var(--border-default);
+  --ring: var(--border-focus);
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-hover: var(--brand-primary-hover);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-tint: var(--brand-tint);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-hero: var(--surface-hero);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border-subtle);
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-placeholder);
+    opacity: 1;
+  }
+}
