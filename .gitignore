@@ -1,1 +1,17 @@
 Contoj RPL finish/
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.env
+.env.*
+!.env.example
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+__unconfig*
+src/routeTree.gen.ts
+worker-configuration.d.ts
