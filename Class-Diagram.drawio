@@ -1,333 +1,111 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net">
-  <diagram id="pg_class_diagram" name="Class Diagram - Freedom Institute">
-    <mxGraphModel dx="2020" dy="1027" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2100" pageHeight="1800" math="0" shadow="0">
+  <diagram id="cd-freedom-web" name="Class Diagram - Perpustakaan Freedom">
+    <mxGraphModel dx="1160" dy="1540" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="1540" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="c_user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=8;fontSize=11;fontFamily=Helvetica;" value="&lt;div style=&quot;text-align:center;font-size:10px;color:#333333;font-style:italic;&quot;&gt;&amp;lt;&amp;lt;Master Data&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;margin:2px 0;&quot;&gt;User&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #6c8ebf;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;- id: uuid (PK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- nik_npm: string (unique)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- full_name: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- email: string (unique)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- password_hash: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- phone_number: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- institution: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- role: UserRole&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- status: UserStatus&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- avatar_url: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- created_at: datetime&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #6c8ebf;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;+ register(): bool&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ login(identifier, password): bool&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ logout(): void&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ updateProfile(data): bool&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="320" width="260" x="860" y="40" as="geometry" />
+        <mxCell id="cd_title" value="Class Diagram — Platform Web Manajemen Perpustakaan Freedom" style="text;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="80" y="15" width="1000" height="30" />
         </mxCell>
-        <mxCell id="c_collection" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=8;fontSize=11;fontFamily=Helvetica;" value="&lt;div style=&quot;text-align:center;font-size:10px;color:#333333;font-style:italic;&quot;&gt;&amp;lt;&amp;lt;Master Data&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;margin:2px 0;&quot;&gt;Collection&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #6c8ebf;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;- id: uuid (PK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- title: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- author: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- publisher: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- publish_year: smallint&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- isbn: string (unique)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- ddc_code: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- collection_type: CollectionType&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- synopsis: text&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- cover_image_url: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- is_reference_only: bool = false&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #6c8ebf;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;+ getAvailableStock(): int&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ getAverageRating(): float&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ getDetail(): Collection&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ isBorrowable(): bool&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="315" width="280" x="40" y="770" as="geometry" />
+        <mxCell id="c_user" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;padding:4px 0;&quot;&gt;User&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;- userId: number&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- username: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- passwordHash: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- fullName: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- role: UserRole&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- status: UserStatus&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- memberCode: string&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;+ getUserId(): number&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ getMemberCode(): string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ getRole(): UserRole&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=10;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="110" y="70" width="390" height="265" />
         </mxCell>
-        <mxCell id="c_member" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=8;fontSize=11;fontFamily=Helvetica;" value="&lt;div style=&quot;text-align:center;font-size:10px;color:#333333;font-style:italic;&quot;&gt;&amp;lt;&amp;lt;Master Data&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;margin:2px 0;&quot;&gt;Member&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #6c8ebf;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;- max_loan_quota: int = 3&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- active_loans_count: int&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #6c8ebf;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;+ getDigitalCard(): CardData&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ canBorrow(): bool&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ hasUnpaidFines(): bool&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ hasOverdueLoans(): bool&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ requestSelfExtension(id): bool&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="195" width="270" x="450" y="440" as="geometry" />
+        <mxCell id="c_visit" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;padding:4px 0;&quot;&gt;Visit&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;- visitId: number&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- userId: number&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- memberCode: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- visitorCategory: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- visitDate: date&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- checkInTime: time&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;+ getVisitId(): number&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ getVisitDate(): date&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=10;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="660" y="70" width="390" height="235" />
         </mxCell>
-        <mxCell id="c_librarian" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=8;fontSize=11;fontFamily=Helvetica;" value="&lt;div style=&quot;text-align:center;font-size:10px;color:#333333;font-style:italic;&quot;&gt;&amp;lt;&amp;lt;Master Data&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;margin:2px 0;&quot;&gt;Librarian&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #6c8ebf;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;- employee_code: string&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #6c8ebf;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;+ processLoan(member, copy): Record&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ processReturn(copy): Record&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ verifyFinePayment(fine_id): bool&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ curateBookRequest(req_id, status): bool&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ startStockOpname(session): void&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ exportReport(type, range): File&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="195" width="330" x="1260" y="440" as="geometry" />
+        <mxCell id="c_booking" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;padding:4px 0;&quot;&gt;RoomBooking&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;- bookingId: number&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- userId: number&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- roomName: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- bookingDate: date&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- startTime: time&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- endTime: time&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- status: BookingStatus&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;+ getBookingId(): number&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ getStatus(): BookingStatus&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=10;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="110" y="420" width="390" height="250" />
         </mxCell>
-        <mxCell id="c_borrow" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=8;fontSize=11;fontFamily=Helvetica;" value="&lt;div style=&quot;text-align:center;font-size:10px;color:#333333;font-style:italic;&quot;&gt;&amp;lt;&amp;lt;Class Utama (Transaksi)&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;margin:2px 0;&quot;&gt;BorrowRecord&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #d79b00;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;- id: uuid (PK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- member_id: uuid (FK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- librarian_id: uuid (FK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- book_copy_id: uuid (FK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- borrow_date: date&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- due_date: date&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- return_date: date (nullable)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- extension_count: int = 0&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- status: BorrowStatus&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #d79b00;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;+ calculateOverdueDays(): int&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ extendLoan(): bool&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ completeReturn(): void&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="270" width="260" x="860" y="830" as="geometry" />
+        <mxCell id="c_book" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;padding:4px 0;&quot;&gt;Book&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;- bookId: number&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- title: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- author: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- callNumber: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- isbn: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- totalCopies: number&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;+ getBookId(): number&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ getTitle(): string&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=10;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="660" y="420" width="390" height="235" />
         </mxCell>
-        <mxCell id="c_copy" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=8;fontSize=11;fontFamily=Helvetica;" value="&lt;div style=&quot;text-align:center;font-size:10px;color:#333333;font-style:italic;&quot;&gt;&amp;lt;&amp;lt;Master Data&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;margin:2px 0;&quot;&gt;BookCopy&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #6c8ebf;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;- id: uuid (PK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- collection_id: uuid (FK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- barcode: string (unique)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- rack_location: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- status: CopyStatus&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #6c8ebf;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;+ markAsBorrowed(): void&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ markAsAvailable(): void&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ markAsMaintenance(): void&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ markAsLost(): void&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="225" width="260" x="860" y="1200" as="geometry" />
+        <mxCell id="c_user_svc" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;padding:4px 0;&quot;&gt;UserService&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;- db: DatabaseClient&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;+ authenticate(user, pass): Session&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ createUser(data): User&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ findByMemberCode(code): User&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=10;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="110" y="760" width="390" height="150" />
         </mxCell>
-        <mxCell id="c_request" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=8;fontSize=11;fontFamily=Helvetica;" value="&lt;div style=&quot;text-align:center;font-size:10px;color:#333333;font-style:italic;&quot;&gt;&amp;lt;&amp;lt;Class Transaksi&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;margin:2px 0;&quot;&gt;BookRequest&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #d79b00;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;- id: uuid (PK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- member_id: uuid (FK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- title: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- author: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- publisher: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- publish_year: smallint&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- isbn_estimate: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- academic_reason: text&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- status: RequestStatus&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- admin_note: text&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- reviewed_by: uuid (FK, nullable)&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #d79b00;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;+ submitRequest(data): BookRequest&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ updateStatus(status, note): void&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="285" width="280" x="850" y="440" as="geometry" />
+        <mxCell id="c_visit_svc" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;padding:4px 0;&quot;&gt;VisitService&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;- db: DatabaseClient&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;+ recordVisit(code): Visit&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ getVisitsByDate(date): Visit[]&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=10;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="660" y="760" width="390" height="135" />
         </mxCell>
-        <mxCell id="c_session" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=8;fontSize=11;fontFamily=Helvetica;" value="&lt;div style=&quot;text-align:center;font-size:10px;color:#333333;font-style:italic;&quot;&gt;&amp;lt;&amp;lt;Class Transaksi&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;margin:2px 0;&quot;&gt;StockOpnameSession&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #d79b00;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;- id: uuid (PK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- session_name: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- start_date: date&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- end_date: date (nullable)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- conducted_by: uuid (FK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- status: OpnameSessionStatus&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- notes: text&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #d79b00;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;+ closeSession(): void&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ generateDiscrepancyReport(): Report&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="225" width="300" x="1720" y="440" as="geometry" />
+        <mxCell id="c_booking_svc" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;padding:4px 0;&quot;&gt;RoomBookingService&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;- visitService: VisitService&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;+ createBooking(dto): BookingResult&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ checkInBooking(code): BookingResult&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=10;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="110" y="1000" width="390" height="135" />
         </mxCell>
-        <mxCell id="c_fine" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=8;fontSize=11;fontFamily=Helvetica;" value="&lt;div style=&quot;text-align:center;font-size:10px;color:#333333;font-style:italic;&quot;&gt;&amp;lt;&amp;lt;Class Transaksi&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;margin:2px 0;&quot;&gt;FineRecord&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #d79b00;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;- id: uuid (PK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- borrow_record_id: uuid (FK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- days_overdue: int&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- fine_amount: decimal&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- payment_status: FineStatus&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- paid_at: datetime (nullable)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- verified_by: uuid (FK, nullable)&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #d79b00;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;+ calculateFine(dailyRate): decimal&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ markAsPaid(librarian_id): void&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="225" width="290" x="1360" y="830" as="geometry" />
+        <mxCell id="c_book_svc" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;padding:4px 0;&quot;&gt;BookService&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;- db: DatabaseClient&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;+ searchBooks(query, page): Book[]&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ addBook(dto): boolean&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=10;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="660" y="1000" width="390" height="135" />
         </mxCell>
-        <mxCell id="c_review" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=8;fontSize=11;fontFamily=Helvetica;" value="&lt;div style=&quot;text-align:center;font-size:10px;color:#333333;font-style:italic;&quot;&gt;&amp;lt;&amp;lt;Referensi / Ulasan&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;margin:2px 0;&quot;&gt;Review&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #82b366;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;- id: uuid (PK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- collection_id: uuid (FK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- member_id: uuid (FK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- rating: smallint (1..5)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- review_text: text&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- status: ReviewStatus&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- created_at: datetime&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #82b366;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;+ submitReview(): void&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ moderate(status): void&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="225" width="280" x="40" y="440" as="geometry" />
+        <mxCell id="c_db" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;padding:4px 0;&quot;&gt;DatabaseClient&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;- pool: PgPool&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #000000;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;padding:2px 0;&quot;&gt;&lt;span&gt;+ query(sql, params): ResultSet&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ transaction(fn): Promise&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.6;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=10;fontSize=11;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="385" y="1320" width="390" height="135" />
         </mxCell>
-        <mxCell id="c_visitor" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=8;fontSize=11;fontFamily=Helvetica;" value="&lt;div style=&quot;text-align:center;font-size:10px;color:#333333;font-style:italic;&quot;&gt;&amp;lt;&amp;lt;Pendukung / Log&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;margin:2px 0;&quot;&gt;VisitorLog&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #d6b656;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;- id: uuid (PK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- user_id: uuid (FK, nullable)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- guest_name: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- guest_institution: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- purpose: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- visit_timestamp: datetime&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- is_registered_member: bool&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #d6b656;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;+ recordVisit(): void&lt;/span&gt;&lt;br/&gt;&lt;span&gt;+ getDailyStats(): object&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="225" width="260" x="1260" y="40" as="geometry" />
+        <mxCell id="rel_user_visit" value="1             0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;strokeWidth=1.4;fontSize=11;labelBackgroundColor=#ffffff;exitX=1;exitY=0.45;entryX=0;entryY=0.5;" parent="1" edge="1" source="c_user" target="c_visit">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="c_opitem" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=8;fontSize=11;fontFamily=Helvetica;" value="&lt;div style=&quot;text-align:center;font-size:10px;color:#333333;font-style:italic;&quot;&gt;&amp;lt;&amp;lt;Referensi / Detail&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;margin:2px 0;&quot;&gt;StockOpnameItem&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #82b366;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;- id: uuid (PK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- session_id: uuid (FK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- book_copy_id: uuid (FK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- scanned_at: datetime&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- scanned_by: uuid (FK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- verification_status: ItemStatus&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- notes: text&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #82b366;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;+ recordScan(): void&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="210" width="280" x="1730" y="800" as="geometry" />
+        <mxCell id="rel_user_booking" value="1   /   0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;strokeWidth=1.4;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" edge="1" source="c_user" target="c_booking">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="rel_inh_mem" edge="1" parent="1" source="c_member" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#1f497d;strokeWidth=1.8;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;entryX=0;entryY=0.875;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_user" value="">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="dep_us_u" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 6;endArrow=open;endSize=10;strokeColor=#000000;strokeWidth=1.3;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" parent="1" edge="1" source="c_user_svc" target="c_user">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="585" y="320" />
+              <mxPoint x="65" y="835" />
+              <mxPoint x="65" y="202" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel_inh_lib" edge="1" parent="1" source="c_librarian" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#1f497d;strokeWidth=1.8;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;entryX=1;entryY=0.875;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_user" value="">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="dep_bs_b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 6;endArrow=open;endSize=10;strokeColor=#000000;strokeWidth=1.3;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" parent="1" edge="1" source="c_booking_svc" target="c_booking">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="1425" y="320" />
+              <mxPoint x="40" y="1067" />
+              <mxPoint x="40" y="545" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel_mem_brw" edge="1" parent="1" source="c_member" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1.5;endArrow=none;exitX=0.5;exitY=1;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_borrow" value="meminjam">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="dep_vs_v" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 6;endArrow=open;endSize=10;strokeColor=#000000;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" parent="1" edge="1" source="c_visit_svc" target="c_visit">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="585" y="965" />
+              <mxPoint x="1095" y="827" />
+              <mxPoint x="1095" y="187" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel_mem_brw_start" connectable="0" parent="rel_mem_brw" style="edgeLabel;html=1;align=left;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_mem_brw_end" connectable="0" parent="rel_mem_brw" style="edgeLabel;html=1;align=right;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_lib_brw" edge="1" parent="1" source="c_librarian" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1.5;endArrow=none;exitX=0.1;exitY=1;entryX=1;entryY=0.3;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_borrow" value="melayani">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="dep_bks_bk" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 6;endArrow=open;endSize=10;strokeColor=#000000;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" parent="1" edge="1" source="c_book_svc" target="c_book">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="1293" y="911" />
+              <mxPoint x="1120" y="1067" />
+              <mxPoint x="1120" y="537" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel_lib_brw_start" connectable="0" parent="rel_lib_brw" style="edgeLabel;html=1;align=left;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_lib_brw_end" connectable="0" parent="rel_lib_brw" style="edgeLabel;html=1;align=right;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_col_cpy" edge="1" parent="1" source="c_collection" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#000000;strokeWidth=1.5;startArrow=diamond;startFill=1;endArrow=none;startSize=12;exitX=0.5;exitY=1;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_copy" value="">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="dep_us_db" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 6;endArrow=open;endSize=10;strokeColor=#000000;strokeWidth=1.3;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" parent="1" edge="1" source="c_user_svc" target="c_db">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="180" y="1312.5" />
+              <mxPoint x="555" y="835" />
+              <mxPoint x="555" y="1230" />
+              <mxPoint x="580" y="1230" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel_col_cpy_start" connectable="0" parent="rel_col_cpy" style="edgeLabel;html=1;align=left;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_col_cpy_end" connectable="0" parent="rel_col_cpy" style="edgeLabel;html=1;align=right;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1..*" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_cpy_brw" edge="1" parent="1" source="c_copy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1.5;endArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_borrow" value="dipinjamkan">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_cpy_brw_start" connectable="0" parent="rel_cpy_brw" style="edgeLabel;html=1;align=left;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_cpy_brw_end" connectable="0" parent="rel_cpy_brw" style="edgeLabel;html=1;align=right;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_brw_fine" edge="1" parent="1" source="c_borrow" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#000000;strokeWidth=1.5;startArrow=diamond;startFill=1;endArrow=none;startSize=12;exitX=1;exitY=0.7;entryX=0;entryY=0.84;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_fine" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_brw_fine_start" connectable="0" parent="rel_brw_fine" style="edgeLabel;html=1;align=left;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_brw_fine_end" connectable="0" parent="rel_brw_fine" style="edgeLabel;html=1;align=right;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..1" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_lib_fine" edge="1" parent="1" source="c_librarian" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1.5;endArrow=none;exitX=0.8;exitY=1;entryX=0.5655;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_fine" value="verifikasi denda">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_lib_fine_start" connectable="0" parent="rel_lib_fine" style="edgeLabel;html=1;align=left;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_lib_fine_end" connectable="0" parent="rel_lib_fine" style="edgeLabel;html=1;align=right;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_mem_req" edge="1" parent="1" source="c_member" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1.5;endArrow=none;exitX=1;exitY=0.4444;entryX=0;entryY=0.2807;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_request" value="mengajukan">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint y="-12" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="rel_mem_req_start" connectable="0" parent="rel_mem_req" style="edgeLabel;html=1;align=left;verticalAlign=top;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="8" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_mem_req_end" connectable="0" parent="rel_mem_req" style="edgeLabel;html=1;align=right;verticalAlign=top;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="8" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_lib_req" edge="1" parent="1" source="c_librarian" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1.5;endArrow=none;exitX=0;exitY=0.4103;entryX=1;entryY=0.2807;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_request" value="meninjau">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint y="-12" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="rel_lib_req_start" connectable="0" parent="rel_lib_req" style="edgeLabel;html=1;align=left;verticalAlign=top;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="8" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_lib_req_end" connectable="0" parent="rel_lib_req" style="edgeLabel;html=1;align=right;verticalAlign=top;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="8" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_col_rev" edge="1" parent="1" source="c_collection" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#000000;strokeWidth=1.5;startArrow=diamond;startFill=0;endArrow=none;startSize=12;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_review" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_col_rev_start" connectable="0" parent="rel_col_rev" style="edgeLabel;html=1;align=left;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_col_rev_end" connectable="0" parent="rel_col_rev" style="edgeLabel;html=1;align=right;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_mem_rev" edge="1" parent="1" source="c_member" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1.5;endArrow=none;exitX=0;exitY=0.4444;entryX=1;entryY=0.3556;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_review" value="menulis ulasan">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint y="-12" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="rel_mem_rev_start" connectable="0" parent="rel_mem_rev" style="edgeLabel;html=1;align=left;verticalAlign=top;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="8" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_mem_rev_end" connectable="0" parent="rel_mem_rev" style="edgeLabel;html=1;align=right;verticalAlign=top;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="8" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_lib_sess" edge="1" parent="1" source="c_librarian" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1.5;endArrow=none;exitX=1;exitY=0.4103;entryX=0;entryY=0.3556;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_session" value="menjalankan">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint y="-12" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="rel_lib_sess_start" connectable="0" parent="rel_lib_sess" style="edgeLabel;html=1;align=left;verticalAlign=top;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="8" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_lib_sess_end" connectable="0" parent="rel_lib_sess" style="edgeLabel;html=1;align=right;verticalAlign=top;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="8" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_sess_item" edge="1" parent="1" source="c_session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#000000;strokeWidth=1.5;startArrow=diamond;startFill=1;endArrow=none;startSize=12;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_opitem" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_sess_item_start" connectable="0" parent="rel_sess_item" style="edgeLabel;html=1;align=left;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_sess_item_end" connectable="0" parent="rel_sess_item" style="edgeLabel;html=1;align=right;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_cpy_item" edge="1" parent="1" source="c_copy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1.5;endArrow=none;exitX=1;exitY=0.5;entryX=0.5;entryY=1;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_opitem" value="diverifikasi">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="dep_vs_db" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 6;endArrow=open;endSize=10;strokeColor=#000000;strokeWidth=1.3;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" parent="1" edge="1" source="c_visit_svc" target="c_db">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="1870" y="1312.5" />
+              <mxPoint x="605" y="827" />
+              <mxPoint x="605" y="1230" />
+              <mxPoint x="580" y="1230" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel_cpy_item_start" connectable="0" parent="rel_cpy_item" style="edgeLabel;html=1;align=left;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_cpy_item_end" connectable="0" parent="rel_cpy_item" style="edgeLabel;html=1;align=right;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="-10" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_usr_vis" edge="1" parent="1" source="c_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1.5;endArrow=none;exitX=1;exitY=0.25;entryX=0;entryY=0.3556;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" target="c_visitor" value="presensi">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint y="-12" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="rel_usr_vis_start" connectable="0" parent="rel_usr_vis" style="edgeLabel;html=1;align=left;verticalAlign=top;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..1" vertex="1">
-          <mxGeometry relative="1" x="-0.75" y="8" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_usr_vis_end" connectable="0" parent="rel_usr_vis" style="edgeLabel;html=1;align=right;verticalAlign=top;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
-          <mxGeometry relative="1" x="0.75" y="8" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_a" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#666666;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=14;fontSize=12;fontFamily=Helvetica;" value="&lt;div style=&quot;font-weight:bold;font-size:12px;color:#111;border-bottom:1.5px solid #888;padding-bottom:5px;&quot;&gt;KETERANGAN KLASIFIKASI KELAS (UML CLASS DIAGRAM)&lt;/div&gt;" vertex="1">
-          <mxGeometry height="260" width="620" x="40" y="1490" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_a_sw0" parent="1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;" value="" vertex="1">
-          <mxGeometry height="22" width="22" x="62" y="1556" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_a_tx0" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="&lt;b&gt;Class Utama (Transaksi)&lt;/b&gt;&lt;br/&gt;BorrowRecord, FineRecord, BookRequest, StockOpnameSession" vertex="1">
-          <mxGeometry height="42" width="544" x="96" y="1546" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_a_sw1" parent="1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;" value="" vertex="1">
-          <mxGeometry height="22" width="22" x="62" y="1604" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_a_tx1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="&lt;b&gt;Master Data&lt;/b&gt;&lt;br/&gt;User, Member, Librarian, Collection, BookCopy" vertex="1">
-          <mxGeometry height="42" width="544" x="96" y="1594" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_a_sw2" parent="1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;" value="" vertex="1">
-          <mxGeometry height="22" width="22" x="62" y="1652" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_a_tx2" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="&lt;b&gt;Referensi / Detail&lt;/b&gt;&lt;br/&gt;Review, StockOpnameItem" vertex="1">
-          <mxGeometry height="42" width="544" x="96" y="1642" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_a_sw3" parent="1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;" value="" vertex="1">
-          <mxGeometry height="22" width="22" x="62" y="1700" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_a_tx3" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="&lt;b&gt;Pendukung / Log&lt;/b&gt;&lt;br/&gt;VisitorLog, AuditLog" vertex="1">
-          <mxGeometry height="42" width="544" x="96" y="1690" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_b" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#666666;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=14;fontSize=12;fontFamily=Helvetica;" value="&lt;div style=&quot;font-weight:bold;font-size:12px;color:#111;border-bottom:1.5px solid #888;padding-bottom:5px;&quot;&gt;KETERANGAN RELASI &amp;amp; NOTASI MULTIPLICITY (Slide 10-13)&lt;/div&gt;" vertex="1">
-          <mxGeometry height="260" width="620" x="680" y="1490" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_b_ln0" edge="1" parent="1" style="html=1;strokeWidth=1.8;strokeColor=#333333;endArrow=none;">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="704" y="1552" as="sourcePoint" />
-            <mxPoint x="794" y="1552" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="lg_b_tx0" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="Asosiasi (Association)" vertex="1">
-          <mxGeometry height="26" width="470" x="812" y="1539" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_b_ln1" edge="1" parent="1" style="html=1;strokeWidth=1.8;strokeColor=#1f497d;endArrow=block;endFill=0;endSize=12;">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="704" y="1582" as="sourcePoint" />
-            <mxPoint x="794" y="1582" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="lg_b_tx1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="Generalisasi / Pewarisan (Inheritance)" vertex="1">
-          <mxGeometry height="26" width="470" x="812" y="1569" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_b_ln2" edge="1" parent="1" style="html=1;strokeWidth=1.8;strokeColor=#333333;startArrow=diamond;startFill=1;startSize=12;endArrow=none;">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="704" y="1612" as="sourcePoint" />
-            <mxPoint x="794" y="1612" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="lg_b_tx2" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="Komposisi (Composition)" vertex="1">
-          <mxGeometry height="26" width="470" x="812" y="1599" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_b_ln3" edge="1" parent="1" style="html=1;strokeWidth=1.8;strokeColor=#333333;startArrow=diamond;startFill=0;startSize=12;endArrow=none;">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="704" y="1642" as="sourcePoint" />
-            <mxPoint x="794" y="1642" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="lg_b_tx3" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="Agregasi (Aggregation)" vertex="1">
-          <mxGeometry height="26" width="470" x="812" y="1629" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_b_m1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="&lt;b&gt;1&lt;/b&gt; : Tepat satu (Exactly One)&lt;br/&gt;&lt;b&gt;0..1&lt;/b&gt; : Nol atau satu (Zero or One)" vertex="1">
-          <mxGeometry height="44" width="290" x="700" y="1680" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_b_m2" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="&lt;b&gt;1..*&lt;/b&gt; : Satu atau banyak&lt;br/&gt;&lt;b&gt;0..*&lt;/b&gt; : Nol atau banyak (Many)" vertex="1">
-          <mxGeometry height="44" width="290" x="1000" y="1680" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_c" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#666666;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=14;fontSize=12;fontFamily=Helvetica;" value="&lt;div style=&quot;font-weight:bold;font-size:12px;color:#111;border-bottom:1.5px solid #888;padding-bottom:5px;&quot;&gt;CATATAN ATURAN BISNIS SISTEM PERPUSTAKAAN (SRS &amp;amp; BR)&lt;/div&gt;" vertex="1">
-          <mxGeometry height="260" width="700" x="1320" y="1490" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_c_id0" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10.5;fontColor=#ffffff;fillColor=#666666;rounded=1;arcSize=25;" value="&lt;b&gt;BR-1&lt;/b&gt;" vertex="1">
-          <mxGeometry height="30" width="56" x="1340" y="1546" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_c_tx0" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="Satu Anggota aktif diizinkan meminjam maksimal 3 eksemplar buku." vertex="1">
-          <mxGeometry height="34" width="596" x="1408" y="1544" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_c_id1" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10.5;fontColor=#ffffff;fillColor=#666666;rounded=1;arcSize=25;" value="&lt;b&gt;BR-2&lt;/b&gt;" vertex="1">
-          <mxGeometry height="30" width="56" x="1340" y="1584" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_c_tx1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="Durasi peminjaman 7 hari kalender, perpanjangan mandiri 1 kali (+7 hari)." vertex="1">
-          <mxGeometry height="34" width="596" x="1408" y="1582" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_c_id2" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10.5;fontColor=#ffffff;fillColor=#666666;rounded=1;arcSize=25;" value="&lt;b&gt;BR-3&lt;/b&gt;" vertex="1">
-          <mxGeometry height="30" width="56" x="1340" y="1622" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_c_tx2" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="Keterlambatan pengembalian dikenakan denda Rp 1.000 / hari / buku." vertex="1">
-          <mxGeometry height="34" width="596" x="1408" y="1620" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_c_id3" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10.5;fontColor=#ffffff;fillColor=#666666;rounded=1;arcSize=25;" value="&lt;b&gt;BR-4&lt;/b&gt;" vertex="1">
-          <mxGeometry height="30" width="56" x="1340" y="1660" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_c_tx3" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="Anggota dengan denda tertunggak (UNPAID) dibekukan hak pinjam barunya." vertex="1">
-          <mxGeometry height="34" width="596" x="1408" y="1658" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_c_id4" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10.5;fontColor=#ffffff;fillColor=#666666;rounded=1;arcSize=25;" value="&lt;b&gt;BR-5&lt;/b&gt;" vertex="1">
-          <mxGeometry height="30" width="56" x="1340" y="1698" as="geometry" />
-        </mxCell>
-        <mxCell id="lg_c_tx4" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=11;fontFamily=Helvetica;spacing=0;spacingLeft=2;" value="Buku berlabel Referensi Khusus (is_reference_only = true) hanya dibaca di tempat." vertex="1">
-          <mxGeometry height="34" width="596" x="1408" y="1696" as="geometry" />
-        </mxCell>
-        <mxCell id="c_audit" value="&lt;div style=&quot;text-align:center;font-size:10px;color:#333333;font-style:italic;&quot;&gt;&amp;lt;&amp;lt;Pendukung / Log&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;font-size:13px;margin:2px 0;&quot;&gt;AuditLog&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #d6b656;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;- id: uuid (PK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- actor_id: uuid (FK)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- action: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- entity_type: string&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- entity_id: uuid&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- old_value: jsonb (nullable)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- new_value: jsonb (nullable)&lt;/span&gt;&lt;br/&gt;&lt;span&gt;- created_at: datetime&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1.5px solid #d6b656;margin:4px 0;&quot;/&gt;&lt;div style=&quot;line-height:1.4;font-size:11px;font-family:Consolas,monospace;&quot;&gt;&lt;span&gt;+ recordAudit(): void&lt;/span&gt;&lt;br/&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;spacingRight=8;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="1720" y="40" width="300" height="255" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_usr_aud" value="mencatat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;strokeColor=#333333;strokeWidth=1.5;endArrow=none;exitX=1;exitY=0.78;entryX=0;entryY=0.5;exitDx=0;exitDy=0;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c_user" target="c_audit">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="dep_bs_db" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 6;endArrow=open;endSize=10;strokeColor=#000000;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" edge="1" source="c_booking_svc" target="c_db">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="1620" y="290" />
-              <mxPoint x="1620" y="168" />
+              <mxPoint x="305" y="1230" />
+              <mxPoint x="580" y="1230" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel_usr_aud_start" value="1" style="edgeLabel;html=1;align=left;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rel_usr_aud">
-          <mxGeometry x="-0.85" relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="rel_usr_aud_end" value="0..*" style="edgeLabel;html=1;align=right;verticalAlign=bottom;resizable=0;points=[];fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="rel_usr_aud">
-          <mxGeometry x="0.85" relative="1" as="geometry" />
+        <mxCell id="dep_bks_db" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 6;endArrow=open;endSize=10;strokeColor=#000000;strokeWidth=1.3;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" edge="1" source="c_book_svc" target="c_db">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="855" y="1230" />
+              <mxPoint x="580" y="1230" />
+            </Array>
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>

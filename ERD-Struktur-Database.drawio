@@ -1,428 +1,173 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net">
-  <diagram id="erd-freedom-1" name="ERD - Struktur Database">
-    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1300" math="0" shadow="0">
+  <diagram id="erd-freedom-web" name="ERD - Struktur Database">
+    <mxGraphModel dx="1520" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="960" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="title" value="ERD Struktur Database — Platform Digital Perpustakaan Jakarta Freedom (PostgreSQL 15+)" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry x="40" y="20" width="1200" height="32" as="geometry" />
+        <mxCell id="title" value="ERD Struktur Database — Platform Web Manajemen Perpustakaan Freedom (PostgreSQL 15+)" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="40" y="20" width="1250" height="32" />
         </mxCell>
-        <mxCell id="ernote" value="Notasi Crow's Foot: | = Tepat Satu (1) | o| = Nol atau Satu (0..1) | |&amp;lt; = Satu atau Banyak (1..*) | o&amp;lt; = Nol atau Banyak (0..*). Seluruh mutasi stok &amp;amp; denda dieksekusi dalam transaksi ACID." style="text;html=1;fontSize=11;align=left;fontColor=#444444;" vertex="1" parent="1">
-          <mxGeometry x="40" y="54" width="1600" height="24" as="geometry" />
+        <mxCell id="ernote" value="Notasi Crow's Foot: || = Tepat Satu (1)  |  o&amp;lt; = Nol atau Banyak (0..*). Seluruh relasi FK menggunakan ON DELETE CASCADE." style="text;html=1;fontSize=11;align=left;fontColor=#444444;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="40" y="54" width="1300" height="24" />
         </mxCell>
-        <mxCell id="tbl_collections" value="collections" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="40" y="100" width="290" height="298" as="geometry" />
+        <mxCell id="tbl_users" value="users" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="60" y="120" width="400" height="300" />
         </mxCell>
-        <mxCell id="tbl_collections_0" value="id: uuid  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_collections">
-          <mxGeometry y="30" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_users_0" value="user_id: serial  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_users" vertex="1">
+          <mxGeometry as="geometry" x="0" y="30" width="400" height="22" />
         </mxCell>
-        <mxCell id="tbl_collections_1" value="title: varchar(255)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_collections">
-          <mxGeometry y="52" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_users_1" value="username: varchar(255)  NOT NULL UNIQUE" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_users" vertex="1">
+          <mxGeometry as="geometry" x="0" y="52" width="400" height="22" />
         </mxCell>
-        <mxCell id="tbl_collections_2" value="author: varchar(255)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_collections">
-          <mxGeometry y="74" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_users_2" value="password_hash: text  NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_users" vertex="1">
+          <mxGeometry as="geometry" x="0" y="74" width="400" height="22" />
         </mxCell>
-        <mxCell id="tbl_collections_3" value="publisher: varchar(255)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_collections">
-          <mxGeometry y="96" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_users_3" value="full_name: text  NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_users" vertex="1">
+          <mxGeometry as="geometry" x="0" y="96" width="400" height="22" />
         </mxCell>
-        <mxCell id="tbl_collections_4" value="publish_year: smallint" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_collections">
-          <mxGeometry y="118" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_users_4" value="email: varchar(255)  NOT NULL UNIQUE" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_users" vertex="1">
+          <mxGeometry as="geometry" x="0" y="118" width="400" height="22" />
         </mxCell>
-        <mxCell id="tbl_collections_5" value="isbn: varchar(20)  UNIQUE" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_collections">
-          <mxGeometry y="140" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_users_5" value="phone: text" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_users" vertex="1">
+          <mxGeometry as="geometry" x="0" y="140" width="400" height="22" />
         </mxCell>
-        <mxCell id="tbl_collections_6" value="ddc_code: varchar(30)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_collections">
-          <mxGeometry y="162" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_users_6" value="role: varchar(50)  ('Admin'|'Member')" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_users" vertex="1">
+          <mxGeometry as="geometry" x="0" y="162" width="400" height="22" />
         </mxCell>
-        <mxCell id="tbl_collections_7" value="collection_type: collection_type" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_collections">
-          <mxGeometry y="184" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_users_7" value="status: varchar(50)  ('Active'|'Suspended')" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_users" vertex="1">
+          <mxGeometry as="geometry" x="0" y="184" width="400" height="22" />
         </mxCell>
-        <mxCell id="tbl_collections_8" value="synopsis: text" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_collections">
-          <mxGeometry y="206" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_users_8" value="address: text" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_users" vertex="1">
+          <mxGeometry as="geometry" x="0" y="206" width="400" height="22" />
         </mxCell>
-        <mxCell id="tbl_collections_9" value="cover_image_url: varchar(500)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_collections">
-          <mxGeometry y="228" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_users_9" value="member_code: varchar(50)  UNIQUE (MEM-xxxx)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_users" vertex="1">
+          <mxGeometry as="geometry" x="0" y="228" width="400" height="22" />
         </mxCell>
-        <mxCell id="tbl_collections_10" value="is_reference_only: boolean = false" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_collections">
-          <mxGeometry y="250" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_users_10" value="visitor_category: varchar(50)  ('Mahasiswa'|'Peneliti'|...)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_users" vertex="1">
+          <mxGeometry as="geometry" x="0" y="250" width="400" height="22" />
         </mxCell>
-        <mxCell id="tbl_collections_11" value="created_at: timestamptz" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_collections">
-          <mxGeometry y="272" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_users_11" value="created_at: timestamptz" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_users" vertex="1">
+          <mxGeometry as="geometry" x="0" y="272" width="400" height="22" />
         </mxCell>
-        <mxCell id="tbl_users" value="users" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="720" y="100" width="310" height="320" as="geometry" />
+        <mxCell id="tbl_visits" value="visits" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="590" y="120" width="390" height="190" />
         </mxCell>
-        <mxCell id="tbl_users_0" value="id: uuid  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_users">
-          <mxGeometry y="30" width="310" height="22" as="geometry" />
+        <mxCell id="tbl_visits_0" value="visit_id: serial  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry as="geometry" x="0" y="30" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_users_1" value="nik_npm: varchar(50)  UNIQUE" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_users">
-          <mxGeometry y="52" width="310" height="22" as="geometry" />
+        <mxCell id="tbl_visits_1" value="user_id: int  FK -&amp;gt; users.user_id" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=2;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry as="geometry" x="0" y="52" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_users_2" value="full_name: varchar(150)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_users">
-          <mxGeometry y="74" width="310" height="22" as="geometry" />
+        <mxCell id="tbl_visits_2" value="member_code: varchar(50)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry as="geometry" x="0" y="74" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_users_3" value="email: varchar(150)  UNIQUE" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_users">
-          <mxGeometry y="96" width="310" height="22" as="geometry" />
+        <mxCell id="tbl_visits_3" value="visitor_category: varchar(50)  NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry as="geometry" x="0" y="96" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_users_4" value="password_hash: varchar(255)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_users">
-          <mxGeometry y="118" width="310" height="22" as="geometry" />
+        <mxCell id="tbl_visits_4" value="visit_date: date  NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry as="geometry" x="0" y="118" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_users_5" value="phone_number: varchar(30)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_users">
-          <mxGeometry y="140" width="310" height="22" as="geometry" />
+        <mxCell id="tbl_visits_5" value="check_in_time: time  NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry as="geometry" x="0" y="140" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_users_6" value="institution: varchar(150)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_users">
-          <mxGeometry y="162" width="310" height="22" as="geometry" />
+        <mxCell id="tbl_visits_6" value="created_at: timestamptz" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_visits" vertex="1">
+          <mxGeometry as="geometry" x="0" y="162" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_users_7" value="role: user_role (MEMBER|LIBRARIAN)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_users">
-          <mxGeometry y="184" width="310" height="22" as="geometry" />
+        <mxCell id="tbl_room_bookings" value="room_bookings" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="590" y="360" width="415" height="278" />
         </mxCell>
-        <mxCell id="tbl_users_8" value="status: user_status" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_users">
-          <mxGeometry y="206" width="310" height="22" as="geometry" />
+        <mxCell id="tbl_room_bookings_0" value="booking_id: serial  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_room_bookings" vertex="1">
+          <mxGeometry as="geometry" x="0" y="30" width="415" height="22" />
         </mxCell>
-        <mxCell id="tbl_users_9" value="employee_code: varchar(50)  NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_users">
-          <mxGeometry y="228" width="310" height="22" as="geometry" />
+        <mxCell id="tbl_room_bookings_1" value="user_id: int  FK -&amp;gt; users.user_id" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=2;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_room_bookings" vertex="1">
+          <mxGeometry as="geometry" x="0" y="52" width="415" height="22" />
         </mxCell>
-        <mxCell id="tbl_users_10" value="max_loan_quota: int = 3" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_users">
-          <mxGeometry y="250" width="310" height="22" as="geometry" />
+        <mxCell id="tbl_room_bookings_2" value="member_code: varchar(50)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_room_bookings" vertex="1">
+          <mxGeometry as="geometry" x="0" y="74" width="415" height="22" />
         </mxCell>
-        <mxCell id="tbl_users_11" value="avatar_url: varchar(500)  NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_users">
-          <mxGeometry y="272" width="310" height="22" as="geometry" />
+        <mxCell id="tbl_room_bookings_3" value="room_name: varchar(100)  NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_room_bookings" vertex="1">
+          <mxGeometry as="geometry" x="0" y="96" width="415" height="22" />
         </mxCell>
-        <mxCell id="tbl_users_12" value="created_at: timestamptz" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_users">
-          <mxGeometry y="294" width="310" height="22" as="geometry" />
+        <mxCell id="tbl_room_bookings_4" value="booking_date: date  NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_room_bookings" vertex="1">
+          <mxGeometry as="geometry" x="0" y="118" width="415" height="22" />
         </mxCell>
-        <mxCell id="tbl_visitor_logs" value="visitor_logs" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="1140" y="100" width="290" height="188" as="geometry" />
+        <mxCell id="tbl_room_bookings_5" value="start_time: time  NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_room_bookings" vertex="1">
+          <mxGeometry as="geometry" x="0" y="140" width="415" height="22" />
         </mxCell>
-        <mxCell id="tbl_visitor_logs_0" value="id: uuid  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_visitor_logs">
-          <mxGeometry y="30" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_room_bookings_6" value="end_time: time  NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_room_bookings" vertex="1">
+          <mxGeometry as="geometry" x="0" y="162" width="415" height="22" />
         </mxCell>
-        <mxCell id="tbl_visitor_logs_1" value="user_id: uuid  FK NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_visitor_logs">
-          <mxGeometry y="52" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_room_bookings_7" value="participant_count: int  CHECK (1..8)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_room_bookings" vertex="1">
+          <mxGeometry as="geometry" x="0" y="184" width="415" height="22" />
         </mxCell>
-        <mxCell id="tbl_visitor_logs_2" value="guest_name: varchar(150)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_visitor_logs">
-          <mxGeometry y="74" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_room_bookings_8" value="purpose: varchar(255)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_room_bookings" vertex="1">
+          <mxGeometry as="geometry" x="0" y="206" width="415" height="22" />
         </mxCell>
-        <mxCell id="tbl_visitor_logs_3" value="guest_institution: varchar(150)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_visitor_logs">
-          <mxGeometry y="96" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_room_bookings_9" value="status: varchar(30)  ('Booked'|'In Use'|'Completed'|'Cancelled')" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_room_bookings" vertex="1">
+          <mxGeometry as="geometry" x="0" y="228" width="415" height="22" />
         </mxCell>
-        <mxCell id="tbl_visitor_logs_4" value="purpose: varchar(255)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_visitor_logs">
-          <mxGeometry y="118" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_room_bookings_10" value="created_at: timestamptz" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_room_bookings" vertex="1">
+          <mxGeometry as="geometry" x="0" y="250" width="415" height="22" />
         </mxCell>
-        <mxCell id="tbl_visitor_logs_5" value="visit_timestamp: timestamptz" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_visitor_logs">
-          <mxGeometry y="140" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_books" value="books" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="1075" y="120" width="390" height="344" />
         </mxCell>
-        <mxCell id="tbl_visitor_logs_6" value="is_registered_member: boolean" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_visitor_logs">
-          <mxGeometry y="162" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_books_0" value="book_id: serial  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="30" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_audit_logs" value="audit_logs" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="1540" y="100" width="300" height="210" as="geometry" />
+        <mxCell id="tbl_books_1" value="series_title: varchar(500)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="52" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_audit_logs_0" value="id: uuid  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_audit_logs">
-          <mxGeometry y="30" width="300" height="22" as="geometry" />
+        <mxCell id="tbl_books_2" value="title: varchar(500)  NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="74" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_audit_logs_1" value="actor_id: uuid  FK" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_audit_logs">
-          <mxGeometry y="52" width="300" height="22" as="geometry" />
+        <mxCell id="tbl_books_3" value="author: varchar(500)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="96" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_audit_logs_2" value="action: varchar(100)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_audit_logs">
-          <mxGeometry y="74" width="300" height="22" as="geometry" />
+        <mxCell id="tbl_books_4" value="call_number: varchar(100)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="118" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_audit_logs_3" value="entity_type: varchar(80)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_audit_logs">
-          <mxGeometry y="96" width="300" height="22" as="geometry" />
+        <mxCell id="tbl_books_5" value="publisher: varchar(100)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="140" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_audit_logs_4" value="entity_id: uuid" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_audit_logs">
-          <mxGeometry y="118" width="300" height="22" as="geometry" />
+        <mxCell id="tbl_books_6" value="collation: varchar(255)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="162" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_audit_logs_5" value="old_value: jsonb  NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_audit_logs">
-          <mxGeometry y="140" width="300" height="22" as="geometry" />
+        <mxCell id="tbl_books_7" value="language: varchar(50)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="184" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_audit_logs_6" value="new_value: jsonb  NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_audit_logs">
-          <mxGeometry y="162" width="300" height="22" as="geometry" />
+        <mxCell id="tbl_books_8" value="isbn: varchar(100)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="206" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_audit_logs_7" value="created_at: timestamptz" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_audit_logs">
-          <mxGeometry y="184" width="300" height="22" as="geometry" />
+        <mxCell id="tbl_books_9" value="classification: varchar(100)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="228" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_reviews" value="reviews" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="40" y="500" width="290" height="188" as="geometry" />
+        <mxCell id="tbl_books_10" value="edition: varchar(100)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="250" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_reviews_0" value="id: uuid  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_reviews">
-          <mxGeometry y="30" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_books_11" value="total_copies: int  DEFAULT 3" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="272" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_reviews_1" value="collection_id: uuid  FK" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_reviews">
-          <mxGeometry y="52" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_books_12" value="available_copies: int  DEFAULT 3" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="294" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_reviews_2" value="member_id: uuid  FK" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_reviews">
-          <mxGeometry y="74" width="290" height="22" as="geometry" />
+        <mxCell id="tbl_books_13" value="created_at: timestamptz" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" parent="tbl_books" vertex="1">
+          <mxGeometry as="geometry" x="0" y="316" width="390" height="22" />
         </mxCell>
-        <mxCell id="tbl_reviews_3" value="rating: smallint (1..5)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_reviews">
-          <mxGeometry y="96" width="290" height="22" as="geometry" />
+        <mxCell id="fk_visits_user" value="mencatat kunjungan (1 : 0..N)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1f497d;strokeWidth=1.6;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10.5;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" edge="1" source="tbl_users_0" target="tbl_visits_1">
+          <mxGeometry as="geometry" relative="1" />
         </mxCell>
-        <mxCell id="tbl_reviews_4" value="review_text: text" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_reviews">
-          <mxGeometry y="118" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_reviews_5" value="status: review_status" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_reviews">
-          <mxGeometry y="140" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_reviews_6" value="created_at: timestamptz" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_reviews">
-          <mxGeometry y="162" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_copies" value="book_copies" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="390" y="500" width="280" height="166" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_copies_0" value="id: uuid  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_copies">
-          <mxGeometry y="30" width="280" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_copies_1" value="collection_id: uuid  FK" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_copies">
-          <mxGeometry y="52" width="280" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_copies_2" value="barcode: varchar(80)  UNIQUE" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_copies">
-          <mxGeometry y="74" width="280" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_copies_3" value="rack_location: varchar(80)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_copies">
-          <mxGeometry y="96" width="280" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_copies_4" value="status: copy_status" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_copies">
-          <mxGeometry y="118" width="280" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_copies_5" value="created_at: timestamptz" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_copies">
-          <mxGeometry y="140" width="280" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_borrow_records" value="borrow_records" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="730" y="500" width="300" height="254" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_borrow_records_0" value="id: uuid  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_borrow_records">
-          <mxGeometry y="30" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_borrow_records_1" value="member_id: uuid  FK" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_borrow_records">
-          <mxGeometry y="52" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_borrow_records_2" value="librarian_id: uuid  FK" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_borrow_records">
-          <mxGeometry y="74" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_borrow_records_3" value="book_copy_id: uuid  FK" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_borrow_records">
-          <mxGeometry y="96" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_borrow_records_4" value="borrow_date: date" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_borrow_records">
-          <mxGeometry y="118" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_borrow_records_5" value="due_date: date" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_borrow_records">
-          <mxGeometry y="140" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_borrow_records_6" value="return_date: date  NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_borrow_records">
-          <mxGeometry y="162" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_borrow_records_7" value="extension_count: int = 0" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_borrow_records">
-          <mxGeometry y="184" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_borrow_records_8" value="status: borrow_status" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_borrow_records">
-          <mxGeometry y="206" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_borrow_records_9" value="created_at: timestamptz" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_borrow_records">
-          <mxGeometry y="228" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_requests" value="book_requests" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="1140" y="500" width="290" height="298" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_requests_0" value="id: uuid  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_requests">
-          <mxGeometry y="30" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_requests_1" value="member_id: uuid  FK" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_requests">
-          <mxGeometry y="52" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_requests_2" value="reviewed_by: uuid  FK NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_requests">
-          <mxGeometry y="74" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_requests_3" value="title: varchar(255)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_requests">
-          <mxGeometry y="96" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_requests_4" value="author: varchar(255)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_requests">
-          <mxGeometry y="118" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_requests_5" value="publisher: varchar(255)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_requests">
-          <mxGeometry y="140" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_requests_6" value="publish_year: smallint" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_requests">
-          <mxGeometry y="162" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_requests_7" value="isbn_estimate: varchar(20)  NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_requests">
-          <mxGeometry y="184" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_requests_8" value="academic_reason: text" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_requests">
-          <mxGeometry y="206" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_requests_9" value="status: request_status" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_requests">
-          <mxGeometry y="228" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_requests_10" value="admin_note: text  NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_requests">
-          <mxGeometry y="250" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_book_requests_11" value="created_at: timestamptz" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_book_requests">
-          <mxGeometry y="272" width="290" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_sessions" value="stock_opname_sessions" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="1540" y="500" width="300" height="188" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_sessions_0" value="id: uuid  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_sessions">
-          <mxGeometry y="30" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_sessions_1" value="conducted_by: uuid  FK" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_sessions">
-          <mxGeometry y="52" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_sessions_2" value="session_name: varchar(150)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_sessions">
-          <mxGeometry y="74" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_sessions_3" value="start_date: date" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_sessions">
-          <mxGeometry y="96" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_sessions_4" value="end_date: date  NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_sessions">
-          <mxGeometry y="118" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_sessions_5" value="status: opname_session_status" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_sessions">
-          <mxGeometry y="140" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_sessions_6" value="notes: text  NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_sessions">
-          <mxGeometry y="162" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_fine_records" value="fine_records" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="730" y="900" width="300" height="188" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_fine_records_0" value="id: uuid  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_fine_records">
-          <mxGeometry y="30" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_fine_records_1" value="borrow_record_id: uuid  FK UNIQUE" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_fine_records">
-          <mxGeometry y="52" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_fine_records_2" value="verified_by: uuid  FK NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_fine_records">
-          <mxGeometry y="74" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_fine_records_3" value="days_overdue: int" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_fine_records">
-          <mxGeometry y="96" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_fine_records_4" value="fine_amount: numeric(12,2)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_fine_records">
-          <mxGeometry y="118" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_fine_records_5" value="payment_status: fine_status" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_fine_records">
-          <mxGeometry y="140" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_fine_records_6" value="paid_at: timestamptz  NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_fine_records">
-          <mxGeometry y="162" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_items" value="stock_opname_items" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="1540" y="900" width="300" height="188" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_items_0" value="id: uuid  PK" style="text;strokeColor=none;fillColor=#f8f9fa;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_items">
-          <mxGeometry y="30" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_items_1" value="session_id: uuid  FK" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_items">
-          <mxGeometry y="52" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_items_2" value="book_copy_id: uuid  FK" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_items">
-          <mxGeometry y="74" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_items_3" value="scanned_by: uuid  FK" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_items">
-          <mxGeometry y="96" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_items_4" value="scanned_at: timestamptz" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_items">
-          <mxGeometry y="118" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_items_5" value="verification_status: item_status" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_items">
-          <mxGeometry y="140" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_stock_opname_items_6" value="notes: text  NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=10.5;fontFamily=Consolas,monospace;" vertex="1" parent="tbl_stock_opname_items">
-          <mxGeometry y="162" width="300" height="22" as="geometry" />
-        </mxCell>
-        <mxCell id="erd_legend" value="&lt;div style=&quot;font-weight:bold;font-size:12px;margin-bottom:6px;border-bottom:1.5px solid #888888;padding-bottom:4px;&quot;&gt;SPESIFIKASI POSTGRESQL, ENUM &amp;amp; INDEKS (SRS §2.4, §5.1, §5.5, §6)&lt;/div&gt;&lt;div style=&quot;font-size:10.5px;line-height:1.45;&quot;&gt;&lt;b&gt;1. Tipe Enum Database:&lt;/b&gt;&lt;br/&gt;• &lt;code&gt;user_role&lt;/code&gt;: MEMBER, LIBRARIAN &amp;nbsp;|&amp;nbsp; &lt;code&gt;user_status&lt;/code&gt;: ACTIVE, SUSPENDED&lt;br/&gt;• &lt;code&gt;collection_type&lt;/code&gt;: BOOK, JOURNAL, MAGAZINE &amp;nbsp;|&amp;nbsp; &lt;code&gt;copy_status&lt;/code&gt;: AVAILABLE, BORROWED, MAINTENANCE, LOST&lt;br/&gt;• &lt;code&gt;borrow_status&lt;/code&gt;: ACTIVE, RETURNED, OVERDUE &amp;nbsp;|&amp;nbsp; &lt;code&gt;fine_status&lt;/code&gt;: UNPAID, PAID&lt;br/&gt;• &lt;code&gt;request_status&lt;/code&gt;: SUBMITTED, REVIEWED, APPROVED, COMPLETED, REJECTED&lt;br/&gt;• &lt;code&gt;review_status&lt;/code&gt;: PUBLISHED, MODERATED &amp;nbsp;|&amp;nbsp; &lt;code&gt;opname_session_status&lt;/code&gt;: OPEN, CLOSED &amp;nbsp;|&amp;nbsp; &lt;code&gt;item_status&lt;/code&gt;: MATCHED, MISSING&lt;br/&gt;&lt;br/&gt;&lt;b&gt;2. Indeks &amp;amp; Performa:&lt;/b&gt;&lt;br/&gt;• Ekstensi &lt;code&gt;pg_trgm&lt;/code&gt; GIN index pada &lt;code&gt;collections(title, author, ddc_code)&lt;/code&gt; untuk pencarian OPAC &amp;lt; 100 ms (NFR-2).&lt;br/&gt;• Unique index: &lt;code&gt;users(email)&lt;/code&gt;, &lt;code&gt;users(nik_npm)&lt;/code&gt;, &lt;code&gt;collections(isbn)&lt;/code&gt;, &lt;code&gt;book_copies(barcode)&lt;/code&gt;.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;3. Pewarisan &amp;amp; Aturan Bisnis:&lt;/b&gt;&lt;br/&gt;• Tabel &lt;code&gt;users&lt;/code&gt; memodelkan superclass &lt;i&gt;User&lt;/i&gt; beserta &lt;i&gt;Member&lt;/i&gt; (&lt;code&gt;max_loan_quota=3&lt;/code&gt;) &amp;amp; &lt;i&gt;Librarian&lt;/i&gt; (&lt;code&gt;employee_code&lt;/code&gt;).&lt;br/&gt;• BR-1..BR-5: Maks 3 pinjaman aktif, durasi 7 hari (+1x perpanjang), denda Rp 1.000/hari, blokir jika &lt;code&gt;UNPAID&lt;/code&gt;, cek &lt;code&gt;is_reference_only&lt;/code&gt;.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#f8f9fa;strokeColor=#999999;" vertex="1" parent="1">
-          <mxGeometry x="40" y="850" width="630" height="280" as="geometry" />
-        </mxCell>
-        <mxCell id="fk_col_cpy" value="collection_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERmandOne;endArrow=ERoneToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_collections" target="tbl_book_copies">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="fk_col_rev" value="collection_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_collections" target="tbl_reviews">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="fk_usr_rev" value="member_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=0;exitY=0.45;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_reviews">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="fk_bookings_user" value="memesan ruang (1 : 0..N)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1f497d;strokeWidth=1.6;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10.5;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" edge="1" source="tbl_users_0" target="tbl_room_bookings_1">
+          <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="490" y="280" />
-              <mxPoint x="258" y="280" />
+              <mxPoint x="520" y="161" />
+              <mxPoint x="520" y="413" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="fk_usr_brw_m" value="member_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_borrow_records">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="fk_usr_brw_l" value="librarian_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.65;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_borrow_records">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="fk_cpy_brw" value="book_copy_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_book_copies" target="tbl_borrow_records">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="fk_brw_fin" value="borrow_record_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_borrow_records" target="tbl_fine_records">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="fk_usr_fin" value="verified_by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_fine_records">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1080" y="390" />
-              <mxPoint x="1080" y="995" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="fk_usr_req_m" value="member_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_book_requests">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1241" y="330" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="fk_usr_req_l" value="reviewed_by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.65;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_book_requests">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1328" y="365" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="fk_usr_vis" value="user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_visitor_logs">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="fk_usr_aud" value="actor_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=1;exitY=0.1;exitDx=0;exitDy=0;entryX=0;entryY=0.15;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_audit_logs">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1080" y="88" />
-              <mxPoint x="1490" y="88" />
-              <mxPoint x="1490" y="145" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="fk_usr_ses" value="conducted_by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_stock_opname_sessions">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1480" y="290" />
-              <mxPoint x="1480" y="460" />
-              <mxPoint x="1690" y="460" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="fk_ses_itm" value="session_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_stock_opname_sessions" target="tbl_stock_opname_items">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="fk_cpy_itm" value="book_copy_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.6;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_book_copies" target="tbl_stock_opname_items">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="530" y="825" />
-              <mxPoint x="1470" y="825" />
-              <mxPoint x="1470" y="1010" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="fk_usr_itm" value="scanned_by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;jumpStyle=arc;jumpSize=8;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;strokeColor=#555555;labelBackgroundColor=#ffffff;exitX=1;exitY=0.55;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_stock_opname_items">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1495" y="310" />
-              <mxPoint x="1495" y="955" />
-            </Array>
-          </mxGeometry>
+        <mxCell id="erd_notes" value="&lt;b&gt;CATATAN SKEMA &amp;amp; ATURAN DATABASE:&lt;/b&gt;&lt;br&gt;1. &lt;b&gt;Layanan Baca di Tempat (Open Access):&lt;/b&gt; Tabel &lt;i&gt;books&lt;/i&gt; berdiri sebagai katalog koleksi referensi tanpa tabel peminjaman/denda.&lt;br&gt;2. &lt;b&gt;Kode Unik Anggota:&lt;/b&gt; Format otomatis &lt;code&gt;MEM-0001&lt;/code&gt; dst. setelah registrasi pada &lt;i&gt;users&lt;/i&gt;, dirender sebagai QR Code pada ID Card Digital.&lt;br&gt;3. &lt;b&gt;Indeks Kinerja:&lt;/b&gt; &lt;code&gt;idx_books_isbn&lt;/code&gt;, &lt;code&gt;idx_books_title&lt;/code&gt; (serta dukungan &lt;code&gt;pg_trgm&lt;/code&gt; untuk pencarian katalog), &lt;code&gt;idx_visits_date&lt;/code&gt;, &lt;code&gt;idx_visits_category&lt;/code&gt;, &lt;code&gt;idx_visits_user&lt;/code&gt;, &lt;code&gt;idx_room_bookings_date&lt;/code&gt;, &lt;code&gt;idx_room_bookings_user&lt;/code&gt;.&lt;br&gt;4. &lt;b&gt;Kapasitas &amp;amp; Jam Ruang Diskusi:&lt;/b&gt; &lt;i&gt;participant_count&lt;/i&gt; dibatasi &lt;code&gt;BETWEEN 1 AND 8&lt;/code&gt;; status siklus hidup: &lt;code&gt;Booked -&amp;gt; In Use -&amp;gt; Completed&lt;/code&gt; atau &lt;code&gt;Cancelled&lt;/code&gt;." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#666666;fontSize=10.5;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;spacingRight=12;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="60" y="680" width="1405" height="145" />
         </mxCell>
       </root>
     </mxGraphModel>
