@@ -126,10 +126,32 @@ Buka `http://localhost:3000` (atau kunjungi deployment produksi: https://perpust
 | `pnpm typecheck` | Menjalankan `wrangler types && tsc --noEmit`. |
 | `pnpm lint` | Menjalankan pemeriksaan ESLint. |
 | `pnpm check` | Memeriksa format kode menggunakan Prettier. |
-| `pnpm test` | Menjalankan seluruh suite pengujian Vitest (`src/test/{auth,catalog,member,admin}.test.ts`). |
+| `pnpm test` | Menjalankan semua tes Vitest di [`src/test/`](./src/test), termasuk White Box. |
+| `pnpm test:whitebox` | Menampilkan hasil 23 kasus White Box dan grafik cakupan kode di terminal. |
+| `pnpm test:whitebox --demo` | Membuka menu interaktif untuk menguji satu modul atau semua modul. |
 | `pnpm db:migrate:local` | Menerapkan migrasi & seed ke D1 lokal (`--local -y`). |
 | `pnpm db:migrate:remote` | Menerapkan migrasi & seed ke D1 remote Cloudflare (`--remote -y`). |
 | `pnpm run deploy` | Menjalankan `pnpm run build && wrangler deploy` ke Cloudflare Workers. |
+
+### Demo White Box di terminal
+
+Setelah `pnpm install`, jalankan perintah berikut dari direktori proyek. Vitest memakai SQLite sementara dengan skema dan data awal dari `drizzle/`. Pengujian bisa berjalan tanpa server aplikasi atau koneksi ke Cloudflare.
+
+```bash
+pnpm test:whitebox --demo
+```
+
+Ketik **3** lalu tekan **Enter** untuk melihat perhitungan denda empat hari dan perubahan hak pinjam setelah pelunasan. Lanjutkan dengan **5** untuk menguji bentrok jadwal ruang. Tekan **Enter** tanpa pilihan untuk menjalankan seluruh modul, atau ketik **q** lalu **Enter** untuk keluar.
+
+| Perintah langsung | Skenario |
+| --- | --- |
+| `pnpm test:whitebox WB3` | Pengembalian dan pelunasan denda |
+| `pnpm test:whitebox TC-WB5-03` | Bentrok jadwal pukul 11.00–13.00 dengan reservasi pukul 10.00–12.00 |
+| `pnpm -s test:whitebox > hasil-whitebox.txt` | Simpan hasil semua kasus sebagai teks tanpa kode warna |
+
+ID kasus, jalur keputusan (`J`), dan kompleksitas siklomatik (`V(G)`) mengikuti [dokumen White Box](./docs/%5BTESTING%5D%20Test_Case_White_Box_Sirkulasi.docx). Setiap baris menampilkan kondisi dan hasil yang diharapkan. Misalnya, `PASS` pada `TC-WB5-03` berarti sistem menolak jadwal yang bentrok dengan kode `409` dan menerima slot berikutnya yang dimulai tepat pukul 12.00.
+
+[Vitest](./src/test/whitebox.test.ts) memeriksa hasil aktual setiap kasus. Saat satu modul dipilih, terminal juga menampilkan jumlah panggilan fungsi dan baris sumber yang dicatat V8. Grafik cakupan menghitung pernyataan, cabang, fungsi, dan baris di seluruh `admin.ts`, `member.ts`, dan `csv.ts` untuk pilihan terakhir. Persentase kasus lulus dan cakupan kode diukur terpisah. Buka `coverage/whitebox/index.html` untuk melihat baris yang belum diuji.
 
 ---
 
